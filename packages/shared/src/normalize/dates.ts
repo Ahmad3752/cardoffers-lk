@@ -72,6 +72,12 @@ export function parseDate(input: string | number | null | undefined): string | u
 
 const MENTION = new RegExp(String.raw`\b(\d{1,2})${ORD}\s*(?:of\s+)?${MONTH_WORD}(?:,?\s*(\d{4}))?`, "gi");
 
+/** "11 to 20 December 2026": the first day shares the month (and year) of the second. */
+const SAME_MONTH_RANGE = new RegExp(
+  String.raw`\b(\d{1,2})${ORD}\s*(?:to|-|–|until|till)\s*(\d{1,2})${ORD}\s+(?:of\s+)?${MONTH_WORD}(,?\s*\d{4})?`,
+  "gi",
+);
+
 interface Mention {
   d: number;
   m: number;
@@ -103,8 +109,9 @@ export function parseValidity(
   today: string,
 ): { validFrom?: string; validUntil?: string } {
   if (!text) return {};
+  const spelled = text.replace(SAME_MONTH_RANGE, (_all, d1, d2, mo, year) => `${d1} ${mo}${year ?? ""} to ${d2} ${mo}${year ?? ""}`);
   const found: Mention[] = [];
-  for (const m of text.matchAll(MENTION)) {
+  for (const m of spelled.matchAll(MENTION)) {
     const mo = month(m[2]!);
     if (mo) found.push({ d: +m[1]!, m: mo, y: m[3] ? +m[3] : undefined });
   }
@@ -114,7 +121,7 @@ export function parseValidity(
     const one = found[0]!;
     const iso = one.y ? ymd(one.y, one.m, one.d) : nextOccurrence(one.d, one.m, today);
     if (!iso) return {};
-    const startsOnly = /\b(from|starting|starts?|commencing)\b/i.test(text) && !/\b(till|until|upto|up to|ends?|expires?)\b/i.test(text);
+    const startsOnly = /\b(from|starting|starts?|commencing)\b/i.test(spelled) && !/\b(till|until|upto|up to|ends?|expires?)\b/i.test(spelled);
     return startsOnly ? { validFrom: iso } : { validUntil: iso };
   }
 

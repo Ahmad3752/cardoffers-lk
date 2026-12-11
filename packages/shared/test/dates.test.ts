@@ -49,6 +49,10 @@ describe("parseValidity", () => {
     ["Valid every Thursday from 21st Aug to 20th Jan", "2026-08-21", "2027-01-20"],
     ["Valid till 20th December", undefined, "2026-12-20"],
     ["Valid till 5th January", undefined, "2027-01-05"],
+    // a range whose first day has no month of its own
+    ["Valid from 11 to 20 December 2026", "2026-12-11", "2026-12-20"],
+    ["Valid from 19 to 21 November and 11 to 13 December 2026", "2026-11-19", "2026-12-13"],
+    ["Valid 5th-9th January 2027", "2027-01-05", "2027-01-09"],
   ])("%s", (text, from, until) => {
     const r = parseValidity(text, today);
     expect(r.validFrom).toBe(from);
