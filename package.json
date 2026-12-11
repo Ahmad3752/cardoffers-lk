@@ -1,0 +1,24 @@
+{
+  "name": "cardoffers-lk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sri Lanka bank-card offers aggregator",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "scrapers",
+    "db",
+    "app"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "scrape": "npm run scrape --workspace scrapers --",
+    "db:push": "npm run db:push --workspace db",
+    "dev": "npm run dev --workspace app"
+  }
+}
