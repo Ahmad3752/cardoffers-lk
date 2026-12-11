@@ -7,6 +7,7 @@ import { categoryCounts, enabledBanks, type Filters, findOffers, isCategory, tod
 export const dynamic = "force-dynamic";
 
 type Search = Record<string, string | string[] | undefined>;
+const PAGE = 40;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 
 function readFilters(sp: Search): Filters {
@@ -36,10 +37,14 @@ function hrefWith(f: Filters, change: Partial<Filters>): string {
 }
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
-  const f = readFilters(await searchParams);
+  const sp = await searchParams;
+  const f = readFilters(sp);
+  // Render a page of places at a time; the full list is ~1,000 places and megabytes of HTML.
+  const shown = Math.min(Math.max(Number(one(sp.show)) || PAGE, PAGE), 2000);
   const [rows, counts, banks] = await Promise.all([findOffers(f), categoryCounts(f), enabledBanks()]);
   const { date: today } = todayColombo();
   const groups = groupByMerchant(rows);
+  const visible = groups.slice(0, shown);
   const bankNames = new Map(banks.map((b) => [b.id, b.shortName]));
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   const categories = CATEGORIES.filter((c) => counts.get(c));
@@ -126,7 +131,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
             {groups.length.toLocaleString("en-LK")} {groups.length === 1 ? "place" : "places"}, best deal first
             {f.today ? `, usable today` : ""}
           </p>
-          <MerchantList groups={groups} bankNames={bankNames} today={today} />
+          <MerchantList groups={visible} bankNames={bankNames} today={today} />
+          {groups.length > visible.length && (
+            <Link
+              href={`${hrefWith(f, {})}${hrefWith(f, {}).includes("?") ? "&" : "?"}show=${shown + PAGE}`}
+              scroll={false}
+              className="mt-6 block rounded-xl border-2 border-ink py-3 text-center font-bold no-underline hover:bg-ink hover:text-paper"
+            >
+              Show {Math.min(PAGE, groups.length - visible.length)} more places
+            </Link>
+          )}
         </>
       ) : (
         <div className="rounded-xl border-2 border-dashed border-mist px-5 py-8">
