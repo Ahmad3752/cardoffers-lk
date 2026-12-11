@@ -4,7 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "db:push": "tsx push.ts",
+    "db:push": "drizzle-kit push --config drizzle.config.ts && tsx seed.ts",
+    "db:studio": "drizzle-kit studio --config drizzle.config.ts",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  },
+  "main": "./client.ts",
+  "types": "./client.ts",
+  "exports": {
+    ".": "./client.ts",
+    "./schema": "./schema.ts"
   }
 }
