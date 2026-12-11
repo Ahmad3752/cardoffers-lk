@@ -7,7 +7,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 
 | Bank (id) | Offers page / endpoint | Type | Status |
 |---|---|---|---|
-| Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
+| Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | needs-user (empty data without a browser header/param) |
 | HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
 | DFCC (`dfcc`) | `https://www.dfcc.lk/cards/credit-card-offers/visa-offers`, `.../mastercard-offers` | Next.js page payload (not WordPress) | adapter-done |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
@@ -19,7 +19,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
 | Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` | HTML | blocked (CloudFront 403) |
 | BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers/<category>` (+ `?page=N` JSON) | HTML + site JSON | adapter-done |
-| NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` → `/promotions/<slug>` | HTML | 403 from cloud elsewhere |
+| NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` (cards; detail pages `/promotions/<slug>`) | HTML | adapter-done (list only) |
 | HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | stuck (no offers page found) |
 | Standard Chartered (`scb`) | `https://www.sc.com/lk/` offers pages | HTML / emails | no separate offers (cards serviced by DFCC) |
 
@@ -188,6 +188,36 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - `https://www.sc.com/lk/` is WordPress and its sitemaps (`post`, `page`, `category`) list no card-offer pages.
 - Standard Chartered's Sri Lankan credit cards are now **serviced by DFCC Bank**: DFCC's offer text reads "Offer valid on DFCC Visa Credit Cards and
   Standard Chartered Visa Credit Cards now serviced by DFCC Bank". Those offers are already in the DFCC adapter's data, so nothing is lost.
+
+## Nations Trust Bank: notes (checked 11 Dec 2026)
+
+- Works from this machine (the old "403 from cloud" note was another network). `/promotions` is one plain HTML page with every offer as a
+  `.promo-box` card (284 offers; the category buttons filter in the browser, so the server sends all of them). The bank's own
+  "general terms" page appears in the same list and is skipped.
+- A card has: picture, category tag, shop (`h6`), headline (`h5`, e.g. "25% Savings"), and a validity line ("Valid on 25 November 2026 &
+  30 December 2026", "Valid from 11 to 20 December 2026").
+- The detail pages (`/promotions/<slug>`) hold the eligible cards ("with American Express and Mastercard Credit Cards"), minimum bill, maximum
+  saving and terms in `section.promotion-detail .description-block`. **But the bank answers 403 after about 100 detail requests** (it came back
+  within minutes). Under our rules we stop, so the adapter reads the list only. Effect: no card types, caps or minimum bills for NTB offers
+  (they show for every card, which is the safe side).
+- TODO: read the detail pages slowly (one at a time, about 2 s apart) in a separate enrich step.
+
+## Sampath: needs-user (checked 11 Dec 2026, second pass)
+
+- The offers page is a Nuxt 2 app (Strapi-style API behind `https://www.sampath.lk/api`). From the page's own JavaScript:
+  `GET /api/card-promotions?category=<value>&page_number=<n>&size=<4|8>` (default category `hotels`, `page_number` starts at 1;
+  0 gives a 500). Categories come from `GET /api/offer-catergories`, which returns `[]` for us.
+- Without extras the API answers `200 {"data":[],"page_number":1,"size":8,"total":100}` for `category=hotels` and `dining` (so offers exist:
+  total is 100) and `total:0` for any other category value. The offers are **not** in the page's server-rendered HTML (`__NUXT__`
+  has none of the `company_name` fields).
+- Tried from this machine, all with `data: []`: `_locale=en`, `locale=en`, `Accept-Language: en`, size 8 / 50, other category values.
+  `GET /api/card-offers-page` answers with `"locale":"si"`, which suggests the API serves per-language content and the page asks for something
+  we do not send. We stopped here: no guessing at headers or spoofing the page's requests.
+- **What the user must copy:** open `https://www.sampath.lk/sampath-cards/credit-card-offer?firstTab=hotels` in Chrome, DevTools, Network tab,
+  filter Fetch/XHR, reload, click the `card-promotions?category=...` request that shows offers in Response, right-click, Copy, **Copy as cURL**.
+  Paste it here **after deleting any `Cookie` header** (and any token). Also copy the `offer-catergories` response if it has content.
+  With that, writing the adapter is quick: the response shape and field list are in the table above (`company_name`, `description`,
+  `expire_on`, `cards_new[]`, ...).
 
 ---
 

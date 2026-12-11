@@ -17,7 +17,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Standard Chartered | stuck | 0 | no offers pages; its Sri Lankan cards are serviced by DFCC, so those offers are in the DFCC data | no |
 | Commercial Bank | blocked | 0 | CloudFront 403 'Request blocked' for our honest User-Agent | no |
 | BOC | done | 68 | category pages + the site's own ?page=N JSON (6 per page); ~16 s run | no |
-| Nations Trust | todo | | | |
-| Sampath | todo | | last, see ALL_BANKS.md | |
+| Nations Trust | done | 284 | list page only: detail pages answer 403 after ~100 requests, so no card types/caps yet (TODO slow enrich) | no |
+| Sampath | needs-user | 0 | API returns data:[] (total 100) without something the browser sends; steps for the user in SOURCES.md | yes |
 
 Card picker: todo.  Final checks: todo.
