@@ -20,4 +20,57 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Nations Trust | done | 284 | list page only: detail pages answer 403 after ~100 requests, so no card types/caps yet (TODO slow enrich) | no |
 | Sampath | needs-user | 0 | API returns data:[] (total 100) without something the browser sends; steps for the user in SOURCES.md | yes |
 
-Card picker: todo.  Final checks: todo.
+
+Card picker: done (My card dropdown after Bank; `data/cards.json`; `offer_cards` filled after every scrape).
+Final checks (11 Dec 2026): typecheck clean, 24 test files / 280 tests pass, `npm run build` for the app green, full `npm run scrape` run.
+
+---
+
+# Final report (11 Dec 2026)
+
+## Banks
+
+| Bank | Status | Live offers | Source type |
+|---|---|---|---|
+| HNB | done | 1282 | JSON API |
+| People's Bank | done | 534 | HTML category pages |
+| Seylan | done | 352 | HTML list + detail pages |
+| Nations Trust | done (list only) | 281 | HTML list page |
+| NDB | done | 197 | HTML list + detail pages |
+| DFCC | done | 145 | Next.js RSC payload |
+| BOC | done | 68 | HTML + the site's own JSON |
+| NSB | done | 12 | WordPress posts (mostly expired) |
+| Sampath | needs-user | 0 | JSON API, returns empty without browser data |
+| Pan Asia | blocked | 0 | Sucuri JavaScript challenge |
+| Union Bank | blocked | 0 | Imperva JavaScript challenge |
+| Commercial Bank | blocked | 0 | CloudFront 403 |
+| Cargills | needs-ai-extraction | 0 | poster images + PDFs |
+| HSBC | stuck | 0 | no offers URL found |
+| Standard Chartered | stuck | 0 | no offers pages (offers appear under DFCC) |
+
+"Live" = not removed and end date empty or on/after 2026-12-11. 8 of 15 banks work; 2871 live offers.
+
+## Totals (from db/local.db)
+
+- **By category:** fashion 927, other 305, dining 299, leisure 271, hotels 254, home 191, online 179, travel 141, automotive 117, health 77, electronics 68, supermarket 38, fuel 4.
+- **Credit vs debit (who the offer is for):** credit cards only 1584, debit cards only 421, any card 594, specific cards 272. For 258 offers the bank does not say which cards, so they stay visible with "Cards not stated by the bank".
+- **Card links:** 16152 offer-to-card links across 2907 offers.
+
+## What the user must do
+
+1. **Sampath:** open https://www.sampath.lk card promotions in Chrome, DevTools, Network, Fetch/XHR, click the `card-promotions` request that has data, right-click, Copy as cURL, **remove the cookies**, and paste it to me. Exact steps are in docs/SOURCES.md.
+2. **Pan Asia, Union Bank, Commercial Bank:** they block our honest User-Agent. We do not evade. Ask each bank (or a contact there) to allow `cardoffers-lk/0.1` or to give a feed or API.
+3. **HSBC:** send the real URL of the Sri Lanka card offers page, if one exists.
+4. **Cargills:** decide on Claude Haiku poster extraction (the next feature). Sample files are in scrapers/fixtures/cargills/samples/.
+5. **Nations Trust:** detail pages answer 403 after about 100 fast requests, so offers have no card type or caps yet. A slow enrichment (TODO in ntb.ts) fixes this.
+6. **Cards list:** check data/cards.json. HNB and Seylan are verified. DFCC, People's, NSB, BOC and NTB are generic entries (credit by network plus one debit card), because their card pages could not be read. NDB lists tiers only.
+7. **Deploy:** create Turso and Vercel accounts and give me `DATABASE_URL` and `DATABASE_AUTH_TOKEN`. Add a daily GitHub Actions scrape. A full run takes about 15 minutes (HNB 11, Seylan 11), so it must run in the background.
+8. **Push:** these commits are local only. Push with `/cmd/git.exe push`.
+9. **Open questions from the grilling:** hosting, how often to refresh, domain name. Not answered yet.
+
+## Notes and caveats
+
+- In the full parallel run People's Bank timed out once (8 banks in parallel is slower than one at a time). The sanity gate kept its old offers, and a run on its own succeeded (539 offers, 128 s). A daily job should run banks in sequence or raise that timeout.
+- HNB showed "updated 1285" because every offer hash changed when eligibility fields were added. This is expected once.
+- DFCC has no debit offers. NSB offers are mostly expired.
+- Unblocking: Sampath (needs-user), Pan Asia / Union / Commercial (bank permission), Cargills (AI extraction), HSBC (a URL).
