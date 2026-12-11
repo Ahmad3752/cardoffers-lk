@@ -1,0 +1,73 @@
+# Bank sources
+
+What is known about each bank's offers. **Verify every entry in DevTools before writing an adapter**
+and update this file with what you find (endpoint, params, headers, pagination, fields, quirks).
+
+Status: `todo` · `verified` · `adapter-done` · `blocked`
+
+| Bank (id) | Offers page / endpoint | Type | Status |
+|---|---|---|---|
+| Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
+| HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000` | JSON API | todo |
+| DFCC (`dfcc`) | `https://www.dfcc.lk/cards/card-offers`, `/cards/credit-card-offers`, `/cards/cards/visa-offers`, `/cards/cards/mastercard-offers` | HTML (WordPress — check `/wp-json/`) | todo |
+| People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/special-offers/` → category pages → `/promotion/<slug>/` | HTML, detail pages | todo |
+| NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` | HTML | todo |
+| Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
+| Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | todo |
+| Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | todo |
+| Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | HTML | todo |
+| NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress) | todo |
+| Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
+| BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers` → `/.../<cat>/<merchant>/product` | HTML | 403 from cloud elsewhere |
+| NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` → `/promotions/<slug>` | HTML | 403 from cloud elsewhere |
+| HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | todo |
+| Standard Chartered (`scb`) | `https://www.sc.com/lk/` offers pages | HTML / emails | todo |
+
+---
+
+## Sampath — notes (checked 11 Dec 2026)
+
+- The offers page `https://www.sampath.lk/sampath-cards/credit-card-offer?firstTab=hotels` (Nuxt app) calls:
+  - `GET /api/card-promotions` → returned **real offers** when the page made the call
+  - `GET /api/card-promotions?category=undefined&page_number=1&size=8` → `{"data":[],"page_number":1,"size":8,"total":0}`
+  - `GET /api/offer-catergories` (sic) → `[]`
+- A plain `fetch('/api/card-promotions')` from the console returned `{"data":[],"total":0}`, while the page's
+  own first call returned data. **So the page sends something extra (a header or param).**
+  → Open DevTools → Network → click the `card-promotions` request that has data → copy its
+  **Request Headers** and full URL into this file. Look for headers like `language`, `locale`, `x-...`.
+- Response shape: `{ data: Offer[], page_number, size, total }`. Fields seen on one offer:
+
+| Field | Example / meaning |
+|---|---|
+| `id` | `3954` → use as `sourceId` |
+| `company_name` | `"Cinnamon Bey Beruwala"` → merchant name |
+| `category` | `"hotels"` (also dining, etc.) |
+| `short_description` | eligible cards sentence (HTML entities like `&reg;`) |
+| `short_discount` | `"Flash Offer"` / `"20%"`-style headline |
+| `description` | HTML: main offer text, e.g. "20% Discount on Double & Triple room bookings…" |
+| `discounts` | HTML version of the headline |
+| `promotion_details` | HTML: booking/stay periods |
+| `terms_and_conditions` | HTML numbered list |
+| `display_on` / `expire_on` | **epoch milliseconds as strings**, e.g. `"1797445740000"` → validFrom / validUntil |
+| `cards_new[]` | `{ title, description }` blocks: "Partner", "Booking Period", "Eligible Card Categories", "Promo Code", "Reservation Number"… |
+| `image_url` | offer image |
+| `city`, `location`, `partner`, `eligible_card_categories`, `discount` | often empty/null |
+| `enable`, `delete_status` | filter: keep `enable === true && delete_status === false` |
+| `seo_meta_title`, `calender_url`, `updated_at` | ignore / use `updated_at` for change detection |
+
+- Percent is usually only in `description` text ("20% Discount on…") → use `parsePercent`.
+- `sourceUrl`: `https://www.sampath.lk/sampath-cards/credit-card-offer?firstTab=<category>`
+
+---
+
+## HNB — notes
+
+- Endpoint used by another public project: `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000`
+  (~900 offers in Nov 2026, includes debit-card offers).
+- TODO: verify from the HNB website's offers page in DevTools; record headers, fields, image URLs.
+
+---
+
+## Rules reminder
+
+Polite rate limits, honest User-Agent, no bot-evasion. A 403 means we stop and mark `blocked`.
