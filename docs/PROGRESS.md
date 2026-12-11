@@ -12,7 +12,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Pan Asia | todo | | | |
 | Union Bank | todo | | | |
 | Cargills | todo | | | |
-| NSB | todo | | | |
+| NSB | done | 22 | WordPress posts + post pages; mostly expired debit offers; REST API 500 so not used | no |
 | HSBC | todo | | | |
 | Standard Chartered | todo | | | |
 | Commercial Bank | todo | | | |

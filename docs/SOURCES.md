@@ -16,7 +16,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | todo |
 | Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | todo |
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | HTML | todo |
-| NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress) | todo |
+| NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
 | Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
 | BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers` → `/.../<cat>/<merchant>/product` | HTML | 403 from cloud elsewhere |
 | NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` → `/promotions/<slug>` | HTML | 403 from cloud elsewhere |
@@ -128,6 +128,15 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - Detail page (about 90 KB): breadcrumb category, "Offer valid period : ...", "Type:", **Special Conditions** (Minimum Bill, Maximum Discount,
   exclusions), then address and hotline. We fetch every detail page (about 1.5 minutes) because its validity is fresher than the list's.
 - Installment offers carry "Maximum LKR 1 mn" in the conditions: a transaction limit, not a discount cap (`parseCapLkr` now ignores "mn" amounts).
+
+## NSB: notes (checked 11 Dec 2026)
+
+- WordPress; `/wp-json/` answers 500, so we read the public pages. Every offer is a blog post in `/category/card-offers/`
+  (`/page/2/`, `/page/3/`, 22 posts in total). Posts are `.media-center-item` blocks: title (`h5`), excerpt and a "Read More" link.
+- The excerpt is cut off, so every post is fetched (about 50 s in all): full text in `.media-center-content` (paragraphs and bullets) and
+  the offer picture.
+- Mostly old posts: validity is free text ("Offer period : 1st to 31st December 2025") read with `parseValidity`; most are already
+  expired, and a few have no dates at all. Almost all are **debit card** offers. Low value, kept for completeness.
 
 ---
 
