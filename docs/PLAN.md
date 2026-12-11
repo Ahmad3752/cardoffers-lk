@@ -52,12 +52,12 @@ Offer {
 ```
 
 Normalizers (each with unit tests):
-- [ ] `stripHtml(html)` → clean text (decode entities, collapse whitespace, keep line breaks)
-- [ ] `parseCategory(text)` → Category
-- [ ] `parsePercent / parseCapLkr / parseMinSpend` from text ("20% off", "max Rs. 5,000", "bills above Rs 2,500")
-- [ ] `parseDays(text)` ("every Friday", "weekends", "Mon to Thu")
-- [ ] `parseCards(text)` → kinds, networks, tiers ("Visa Infinite", "Platinum Mastercard credit")
-- [ ] `parseDate` for formats seen in SOURCES.md (epoch-ms strings, "31st December 2026", "2026-12-31")
+- [x] `stripHtml(html)` → clean text (decode entities, collapse whitespace, keep line breaks)
+- [x] `parseCategory(text)` → Category
+- [x] `parsePercent / parseCapLkr / parseMinSpend` from text ("20% off", "max Rs. 5,000", "bills above Rs 2,500")
+- [x] `parseDays(text)` ("every Friday", "weekends", "Mon to Thu")
+- [x] `parseCards(text)` → kinds, networks, tiers ("Visa Infinite", "Platinum Mastercard credit")
+- [x] `parseDate` for formats seen in SOURCES.md (epoch-ms strings, "31st December 2026", "2026-12-31")
 
 **Done when:** normalizer tests pass with at least 5 real-looking examples each.
 
