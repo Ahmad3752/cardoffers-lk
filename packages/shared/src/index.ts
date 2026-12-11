@@ -1,4 +1,8 @@
-// TODO: Step 2 adds the zod schemas (Bank, Card, Merchant, Offer) and normalizers here.
-
-/** Package identifier; lets the scaffold's dummy test import something real. */
-export const SHARED_PACKAGE = "@cardoffers/shared" as const;
+export * from "./schemas";
+export * from "./normalize/html";
+export * from "./normalize/category";
+export * from "./normalize/money";
+export * from "./normalize/days";
+export * from "./normalize/cards";
+export * from "./normalize/dates";
+export * from "./normalize/offer-type";
