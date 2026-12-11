@@ -17,11 +17,11 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | blocked (Incapsula JS challenge) |
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | Poster images + PDFs | needs-ai-extraction |
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
-| Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
+| Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` | HTML | blocked (CloudFront 403) |
 | BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers/<category>` (+ `?page=N` JSON) | HTML + site JSON | adapter-done |
 | NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` → `/promotions/<slug>` | HTML | 403 from cloud elsewhere |
-| HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | todo |
-| Standard Chartered (`scb`) | `https://www.sc.com/lk/` offers pages | HTML / emails | todo |
+| HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | stuck (no offers page found) |
+| Standard Chartered (`scb`) | `https://www.sc.com/lk/` offers pages | HTML / emails | no separate offers (cards serviced by DFCC) |
 
 ---
 
@@ -170,6 +170,24 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   "for BOC Credit & Debit Cardholders"), "Expiration date" row, image on `s3.ap-southeast-1.amazonaws.com/static.boc.lk`, and the
   `/<category>/<shop>/product` link. No start dates.
 - Network and plan pages repeat shop offers; we keep the copy from the shop category. About 16 s per run.
+
+## Commercial Bank: blocked (checked 11 Dec 2026)
+
+- `https://www.combank.lk/rewards-promotions` answers **403** from CloudFront ("ERROR: The request could not be satisfied. Request blocked").
+  Our honest User-Agent is refused; per our rules the bank is `blocked` and we do not change the User-Agent or use a headless browser.
+- Unlock: the bank allowing the `cardoffers-lk` User-Agent (ask them), or a feed from them.
+
+## HSBC Sri Lanka: stuck (checked 11 Dec 2026)
+
+- `https://www.hsbc.lk/` loads (Next.js) but every guessed offers page (`/credit-cards/offers/`, `/credit-cards/`, `/en-gb/credit-cards/...`) is a 404,
+  and its `sitemap.xml` lists no card, offer or promotion pages. The home page links only a handful of products, none of them card offers.
+- Nothing to scrape that we can find. Unlock: the real URL of HSBC's card offers page (if one exists) from the user.
+
+## Standard Chartered Sri Lanka: no separate offers (checked 11 Dec 2026)
+
+- `https://www.sc.com/lk/` is WordPress and its sitemaps (`post`, `page`, `category`) list no card-offer pages.
+- Standard Chartered's Sri Lankan credit cards are now **serviced by DFCC Bank**: DFCC's offer text reads "Offer valid on DFCC Visa Credit Cards and
+  Standard Chartered Visa Credit Cards now serviced by DFCC Bank". Those offers are already in the DFCC adapter's data, so nothing is lost.
 
 ---
 

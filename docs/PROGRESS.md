@@ -13,9 +13,9 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Union Bank | blocked | 0 | Imperva/Incapsula JavaScript challenge, no offers in the response | no |
 | Cargills | needs-ai-extraction | 0 | Offers are poster images + T&C PDFs, no text in the HTML; samples in fixtures/cargills/samples | no (needs AI extraction, built later) |
 | NSB | done | 22 | WordPress posts + post pages; mostly expired debit offers; REST API 500 so not used | no |
-| HSBC | todo | | | |
-| Standard Chartered | todo | | | |
-| Commercial Bank | todo | | | |
+| HSBC | stuck | 0 | offers page URL not found: guessed URLs 404, sitemap has no card pages | no |
+| Standard Chartered | stuck | 0 | no offers pages; its Sri Lankan cards are serviced by DFCC, so those offers are in the DFCC data | no |
+| Commercial Bank | blocked | 0 | CloudFront 403 'Request blocked' for our honest User-Agent | no |
 | BOC | done | 68 | category pages + the site's own ?page=N JSON (6 per page); ~16 s run | no |
 | Nations Trust | todo | | | |
 | Sampath | todo | | last, see ALL_BANKS.md | |
