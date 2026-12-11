@@ -8,6 +8,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@cardoffers/shared": "*"
+    "@cardoffers/db": "*",
+    "@cardoffers/shared": "*",
+    "zod": "^4.6.7"
   }
 }
