@@ -127,15 +127,18 @@ See `docs/SOURCES.md → Sampath`. The site loads offers from `/api/card-promoti
 
 ## Step 7 — Web app v1 (`app/`)
 
-- [ ] Next.js + Tailwind, reads DB via `db/client.ts`
-- [ ] `/` — deals list, **one row per merchant** (best deal first, "N more deals" expands)
+- [x] Next.js + Tailwind, reads DB via `db/client.ts`
+- [x] `/` — deals list, **one row per merchant** (best deal first, "N more deals" expands)
       Filters (URL query params): bank, category, card kind (credit/debit), "valid today". Default category: dining.
-- [ ] Each deal shows: bank, % / value, cap, min spend, days, eligible cards, expiry, link "View at bank"
-- [ ] `/offers/[id]` — full details + terms
-- [ ] `/banks/[id]` — that bank's offers + last successful scrape time
-- [ ] Mobile-first layout
+- [x] Each deal shows: bank, % / value, cap, min spend, days, eligible cards, expiry, link "View at bank"
+- [x] `/offers/[id]` — full details + terms
+- [x] `/banks/[id]` — that bank's offers + last successful scrape time
+- [x] Mobile-first layout
 
 **Done when:** `npm run dev` shows real Sampath + HNB offers, filters work, expired offers never appear.
+
+> 11 Dec 2026: works with real **HNB** offers (1,282 live); filters and search checked; the 3 expired offers
+> are hidden from lists and their detail pages 404. Waiting on Sampath (Step 5) for the second bank.
 
 ---
 
