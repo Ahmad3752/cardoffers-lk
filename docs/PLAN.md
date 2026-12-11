@@ -68,9 +68,9 @@ Normalizers (each with unit tests):
 Drizzle tables: `banks`, `cards`, `merchants`, `offers`, `offer_cards` (offer↔card), `scrape_runs`
 (`id, bankId, startedAt, finishedAt, status: ok|failed|blocked, offersFound, offersSaved, error`).
 
-- [ ] `db/schema.ts`, `db/client.ts` (reads `DATABASE_URL`, default `file:db/local.db`)
-- [ ] `npm run db:push` creates the tables
-- [ ] Seed the `banks` table from `docs/SOURCES.md`
+- [x] `db/schema.ts`, `db/client.ts` (reads `DATABASE_URL`, default `file:db/local.db`)
+- [x] `npm run db:push` creates the tables
+- [x] Seed the `banks` table from `docs/SOURCES.md`
 
 **Done when:** `npm run db:push` works and the banks are in the DB.
 
