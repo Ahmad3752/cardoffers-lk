@@ -8,7 +8,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Bank (id) | Offers page / endpoint | Type | Status |
 |---|---|---|---|
 | Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
-| HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000` | JSON API | todo |
+| HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
 | DFCC (`dfcc`) | `https://www.dfcc.lk/cards/card-offers`, `/cards/credit-card-offers`, `/cards/cards/visa-offers`, `/cards/cards/mastercard-offers` | HTML (WordPress — check `/wp-json/`) | todo |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/special-offers/` → category pages → `/promotion/<slug>/` | HTML, detail pages | todo |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` | HTML | todo |
@@ -60,11 +60,26 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 
 ---
 
-## HNB — notes
+## HNB — notes (verified 11 Dec 2026)
 
-- Endpoint used by another public project: `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000`
-  (~900 offers in Nov 2026, includes debit-card offers).
-- TODO: verify from the HNB website's offers page in DevTools; record headers, fields, image URLs.
+- `www.hnb.lk` is a React app; `/static/js/main.*.js` defines the API base `https://venus.hnb.lk/api`.
+  **No special headers needed**: plain GET with our honest User-Agent returns data.
+- Endpoints:
+  - `GET /get_all_card_promotion_categories` → `{ data: [{ id, category, isPublished, order, status }] }` (16 categories)
+  - `GET /get_all_web_card_promos?page=<n>&limit=<n>` → `{ page, limit, total, totalPages, data: [...] }`
+    (**1,320 offers** total; 293 with `&cardType=debit`)
+    - `&cat=<categoryId>` filters by category (found by testing; `category=`, `categoryId=` are ignored)
+    - list item: `{ id, title, thumb, merchant, cardType: "credit"|"debit", to: "YYYY-MM-DD", valid }`
+  - `GET /get_web_card_promo?id=<id>` → `{ title, thumb, from, to, valid, cardType, content, merchant, assets }`
+    - `content` is HTML with labelled sections: `Merchant:`, `Offer:`, `Period:`, `Eligibility:`,
+      `Location:`, `Contact No:`, `Website:`, `Special Terms & Conditions:`, `HNB INSTALLMENT PROMOTION TERMS…:`
+- Categories: Hotel, Travel, Dining, Shopping, Lifestyle, Online, Autocare, Other, Fashion, Hospitals, Jewellery,
+  Education, Solar Solutions + membership programmes (Priority Circle, The Club, Club Elite — not merchant categories).
+- Images: `https://assets.hnb.lk/atdi/<thumb>` (e.g. `merchants/ashadi-jewellers-logo.jpg`).
+- No per-offer page on the site → `sourceUrl` = `https://www.hnb.lk/personal/promotions/card-promotions`.
+- Quirks: `merchant` is sometimes a logo label ("HNB CC logo", "Pizza Hut New") → adapter takes "at X" from the title
+  / strips " New". Caps and minimum spends are usually in the terms, not the offer text.
+- A full run is ~1,340 requests (categories + lists + one detail per offer) ≈ 6–11 min at 2 req/host, 500 ms apart.
 
 ---
 
