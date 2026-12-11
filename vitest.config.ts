@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["packages/*/test/**/*.test.ts", "scrapers/test/**/*.test.ts", "db/test/**/*.test.ts"],
+    include: ["packages/*/test/**/*.test.ts", "scrapers/test/**/*.test.ts", "db/test/**/*.test.ts", "app/test/**/*.test.ts"],
     environment: "node",
   },
 });
