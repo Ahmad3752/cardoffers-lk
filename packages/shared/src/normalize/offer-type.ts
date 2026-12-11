@@ -12,6 +12,13 @@ export function parseOfferType(text: string | null | undefined): ParsedOfferType
   if (!text) return { offerType: "other" };
   const t = text.toLowerCase();
 
+  // A real discount beats an installment plan mentioned in the same headline:
+  // "Up to 50% off ... + Up to 12 Months 0% Installments" is a 50% offer.
+  const discount = /(\d{1,3}(?:\.\d+)?)\s*%\s*(?:off|discount|savings?)\b/.exec(t);
+  if (discount?.[1] && Number(discount[1]) > 0 && !/\bcash\s?back\b/.test(t)) {
+    return { offerType: "percent", value: Number(discount[1]) };
+  }
+
   const months = /\b(\d{1,2})\s*(?:-\s*)?months?\b[^.\n]{0,40}?\b(installment|instalment|easy payment|epp)/.exec(t)
     ?? /\b(?:0%|zero\s*%?|interest[- ]free)[^.\n]{0,40}?\b(\d{1,2})\s*months?\b/.exec(t);
   if (months || /\b(installment|instalment|easy payment plans?)\b/.test(t)) {

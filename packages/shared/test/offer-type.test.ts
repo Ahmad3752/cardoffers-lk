@@ -11,6 +11,10 @@ describe("parseOfferType", () => {
     ["12 months 0% installment plan", { offerType: "installment", value: 12 }],
     ["Easy payment plans available", { offerType: "installment" }],
     ["10% cashback on fuel", { offerType: "cashback", value: 10 }],
+    [
+      "Up to 50% off on selected jewellery items + Up to 12 Months 0% Installments at Ashadi Jewellers",
+      { offerType: "percent", value: 50 },
+    ],
     ["Flash Offer", { offerType: "other" }],
     [null, { offerType: "other" }],
   ] as const)("%s", (input, expected) => {
