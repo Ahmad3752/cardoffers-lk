@@ -45,15 +45,25 @@ export type CardNetwork = z.infer<typeof CardNetwork>;
 export const CARD_TIERS = [
   "classic",
   "gold",
+  "titanium",
   "platinum",
   "signature",
-  "infinite",
   "world",
+  "infinite",
+  "world-elite",
   "premium",
   "corporate",
 ] as const;
 export const CardTier = z.enum(CARD_TIERS);
 export type CardTier = z.infer<typeof CardTier>;
+
+/**
+ * Who an offer is for: every credit card, every debit card, every card, or only the cards that match the offer's
+ * kinds / networks / tiers ("specific").
+ */
+export const APPLIES_TO = ["all-credit", "all-debit", "all-cards", "specific"] as const;
+export const AppliesTo = z.enum(APPLIES_TO);
+export type AppliesTo = z.infer<typeof AppliesTo>;
 
 export const Bank = z.object({
   id: z.string().min(1),
@@ -109,6 +119,10 @@ export const Offer = z.object({
   cardTiers: z.array(CardTier),
   /** The bank's raw "eligible cards" sentence. */
   eligibilityText: z.string().optional(),
+  /** Derived from the three card fields above by `classifyEligibility`. */
+  appliesTo: AppliesTo.optional(),
+  /** True when the text did not say which cards: the offer stays visible for every card of the bank. */
+  eligibilityUncertain: z.boolean().optional(),
   city: z.string().optional(),
   location: z.string().optional(),
   validFrom: IsoDate.optional(),
