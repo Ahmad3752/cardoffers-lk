@@ -1,0 +1,129 @@
+export const USER_AGENT = "cardoffers-lk/0.1 (+https://github.com/Ahmad3752/cardoffers-lk)";
+
+export interface HttpOptions {
+  /** Max requests in flight per host. */
+  concurrency?: number;
+  /** Min ms between request starts on the same host. */
+  delayMs?: number;
+  /** Attempts after the first one. */
+  retries?: number;
+  timeoutMs?: number;
+  /** Base backoff; doubles every retry. */
+  backoffMs?: number;
+}
+
+/** The bank refused us (403/401). We stop and mark the bank `blocked`; never try to get around it. */
+export class BlockedError extends Error {
+  constructor(public readonly url: string, public readonly status: number) {
+    super(`blocked: HTTP ${status} for ${url}`);
+    this.name = "BlockedError";
+  }
+}
+
+export class HttpError extends Error {
+  constructor(public readonly url: string, public readonly status: number) {
+    super(`HTTP ${status} for ${url}`);
+    this.name = "HttpError";
+  }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Per-host gate: at most `concurrency` in flight, at least `delayMs` between starts. */
+class HostLimiter {
+  private active = 0;
+  private nextStart = 0;
+  private waiting: (() => void)[] = [];
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor(private readonly concurrency: number, private readonly delayMs: number) {}
+
+  async run<T>(fn: () => Promise<T>): Promise<T> {
+    await new Promise<void>((resolve) => {
+      this.waiting.push(resolve);
+      this.pump();
+    });
+    try {
+      return await fn();
+    } finally {
+      this.active--;
+      this.pump();
+    }
+  }
+
+  private pump(): void {
+    if (this.timer) return;
+    while (this.active < this.concurrency && this.waiting.length > 0) {
+      const wait = this.nextStart - Date.now();
+      if (wait > 0) {
+        this.timer = setTimeout(() => {
+          this.timer = undefined;
+          this.pump();
+        }, wait);
+        return;
+      }
+      this.active++;
+      this.nextStart = Date.now() + this.delayMs;
+      this.waiting.shift()!();
+    }
+  }
+}
+
+/** Polite fetch: honest UA, 2 per host, 500ms+ apart, 3 retries with backoff, 30s timeout. */
+export class PoliteHttp {
+  private readonly limiters = new Map<string, HostLimiter>();
+  private readonly opts: Required<HttpOptions>;
+  /** Number of requests actually sent (for logs/tests). */
+  requests = 0;
+
+  constructor(opts: HttpOptions = {}) {
+    this.opts = { concurrency: 2, delayMs: 500, retries: 3, timeoutMs: 30_000, backoffMs: 1_000, ...opts };
+  }
+
+  private limiter(url: string): HostLimiter {
+    const host = new URL(url).host;
+    let l = this.limiters.get(host);
+    if (!l) {
+      l = new HostLimiter(this.opts.concurrency, this.opts.delayMs);
+      this.limiters.set(host, l);
+    }
+    return l;
+  }
+
+  async get(url: string, init: { headers?: Record<string, string> } = {}): Promise<Response> {
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= this.opts.retries; attempt++) {
+      if (attempt > 0) await sleep(this.opts.backoffMs * 2 ** (attempt - 1));
+      try {
+        const res = await this.limiter(url).run(() => {
+          this.requests++;
+          return fetch(url, {
+            headers: { "user-agent": USER_AGENT, accept: "application/json, text/html;q=0.9", ...init.headers },
+            signal: AbortSignal.timeout(this.opts.timeoutMs),
+          });
+        });
+        if (res.status === 401 || res.status === 403) throw new BlockedError(url, res.status);
+        if (res.status === 429 || res.status >= 500) {
+          lastError = new HttpError(url, res.status);
+          continue;
+        }
+        if (!res.ok) throw new HttpError(url, res.status);
+        return res;
+      } catch (err) {
+        if (err instanceof BlockedError || err instanceof HttpError) throw err;
+        lastError = err; // network error / timeout: retry
+      }
+    }
+    throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  }
+
+  async getJson<T = unknown>(url: string, init?: { headers?: Record<string, string> }): Promise<T> {
+    const res = await this.get(url, init);
+    return (await res.json()) as T;
+  }
+
+  async getText(url: string, init?: { headers?: Record<string, string> }): Promise<string> {
+    const res = await this.get(url, init);
+    return res.text();
+  }
+}
