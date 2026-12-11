@@ -7,7 +7,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | HNB | done | 1282 | JSON API, adapter finished before this run | no |
 | DFCC | done | 153 | RSC payload of the Visa + Mastercard pages; no debit offers found; ~27 offers fall in category other | no |
 | People's Bank | done | 539 | category pages (credit + debit); REST API 403 so not used; ~2.5 min run | no |
-| NDB | todo | | | |
+| NDB | done | 198 | list page + 198 detail pages (~1.7 min run) | no |
 | Seylan | todo | | | |
 | Pan Asia | todo | | | |
 | Union Bank | todo | | | |
