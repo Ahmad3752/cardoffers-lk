@@ -22,8 +22,18 @@ const CHECKED = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Colombo",
 });
 
-export default async function BankPage({ params }: { params: Params }) {
+const PAGE = 40;
+
+export default async function BankPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { id } = await params;
+  const showParam = (await searchParams).show;
+  const shown = Math.min(Math.max(Number(Array.isArray(showParam) ? showParam[0] : showParam) || PAGE, PAGE), 2000);
   const bank = await getBank(id);
   if (!bank) notFound();
   const [rows, lastRun] = await Promise.all([findOffers({ bank: id, category: "all" }), lastSuccessfulRun(id)]);
@@ -47,7 +57,18 @@ export default async function BankPage({ params }: { params: Params }) {
       </p>
       <div className="mt-6">
         {groups.length > 0 ? (
-          <MerchantList groups={groups} bankNames={new Map([[bank.id, bank.shortName]])} today={today} />
+          <>
+            <MerchantList groups={groups.slice(0, shown)} bankNames={new Map([[bank.id, bank.shortName]])} today={today} />
+            {groups.length > shown && (
+              <Link
+                href={`/banks/${bank.id}?show=${shown + PAGE}`}
+                scroll={false}
+                className="mt-6 block rounded-xl border-2 border-ink py-3 text-center font-bold no-underline hover:bg-ink hover:text-paper"
+              >
+                Show {Math.min(PAGE, groups.length - shown)} more places
+              </Link>
+            )}
+          </>
         ) : (
           <p className="rounded-xl border-2 border-dashed border-mist px-5 py-8">
             No live offers from {bank.shortName} yet. We add banks one at a time; check back soon.
