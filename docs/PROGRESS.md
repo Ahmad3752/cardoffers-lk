@@ -16,7 +16,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | HSBC | todo | | | |
 | Standard Chartered | todo | | | |
 | Commercial Bank | todo | | | |
-| BOC | todo | | | |
+| BOC | done | 68 | category pages + the site's own ?page=N JSON (6 per page); ~16 s run | no |
 | Nations Trust | todo | | | |
 | Sampath | todo | | last, see ALL_BANKS.md | |
 

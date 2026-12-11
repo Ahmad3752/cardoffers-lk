@@ -1,0 +1,634 @@
+[
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/gr-plaza/product",
+    "name": "GR Plaza",
+    "panel": "15% OFF*",
+    "location": "Trincomalee, Sri Lanka",
+    "description": "Reservations: 0744147088\n15% off on Room Bookings for BOC Credit and Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9787/media-261204120206.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/breeze-pasikudah/product",
+    "name": "Breeze Pasikudah",
+    "panel": "UP TO 42% OFF*",
+    "location": "Pasikudah, Sri Lanka",
+    "description": "Reservations: 076 829 5180 | 076 587 0738\nUp to 42% off for BOC Credit & Debit Cardholders",
+    "expires": "17 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9646/media-261113024425.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/aprota-villas-whiskey-point/product",
+    "name": "Aprota Villas Whiskey Point",
+    "panel": "25% OFF*",
+    "location": "Arugambay, Sri Lanka",
+    "description": "25% off for BOC Credit & Debit Cardholders\nInquiries: 077 722 2169",
+    "expires": "20 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9576/media-261105124725.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/andriyala-haputale/product",
+    "name": "Andriyala, Haputale",
+    "panel": "20% OFF*",
+    "location": "Haputale, Sri Lanka",
+    "description": "20% off for BOC Credit & Debit Cardholders\nInquiries: 077 077 669",
+    "expires": "31 Mar 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9572/media-261105093942.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/clove-villa/product",
+    "name": "CLOVE VILLA",
+    "panel": "40% OFF*",
+    "location": "Kandy, Sri Lanka",
+    "description": "Reservations : 077 847 7227 | 081 221 2999\n40% off on local resident rates for BOC Credit & Debit Cardholders",
+    "expires": "15 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9325/media-260930012212.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/trio-lodge-habarana/product",
+    "name": "Trio Lodge Habarana",
+    "panel": "35% OFF",
+    "location": "Habarana, Sri Lanka",
+    "description": "35% off for BOC Credit Cardholders\nInquiries: 071 137 9105",
+    "expires": "20 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9294/media-260924124353.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/the-royal-peak-resort/product",
+    "name": "The Royal Peak Resort",
+    "panel": "35% OFF*",
+    "location": "Ratnapura, Sri Lanka",
+    "description": "35% off for BOC Credit & Debit Cardholders\nReservations: 071 244 5577",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9166/media-260823103552.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/the-swiss-residence/product",
+    "name": "The Swiss Residence",
+    "panel": "40% OFF*",
+    "location": "Kandy, Sri Lanka",
+    "description": "Reservations - 081 220 4646 / 077 377 0246\n40% off for BOC Credit & Debit Cardholders",
+    "expires": "30 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/8795/media-260520104821.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/anantaya-resort-spa-1/product",
+    "name": "Anantaya Resort & Spa",
+    "panel": "UP TP 40% OFF*",
+    "location": "Pasikudah, Sri Lanka",
+    "description": "Reservations : 011 724 7325\nUp to 40% off for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7924/media-250910120031.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/anantaya-resort-spa/product",
+    "name": "Anantaya Resort & Spa",
+    "panel": "UP TO 40% OFF*",
+    "location": "Chilaw, Sri Lanka",
+    "description": "Reservations : 011 724 7325\nUp to 40% off for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7922/media-250910115730.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/lavanga-resort-spa/product",
+    "name": "Lavanga Resort & Spa",
+    "panel": "30% OFF*",
+    "location": "Hikkaduwa, Sri Lanka",
+    "description": "Reservations : 077 012 6230\n30% off suite rooms & 25% off standard rooms for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7517/media-250425123228.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/centauria-hill-resort/product",
+    "name": "Centauria Hill Resort",
+    "panel": "15% OFF*",
+    "location": "Ratnapura, Sri Lanka",
+    "description": "Reservations - 077 765 3402 / 047 222 2704\n15% off for BOC Credit & Debit Cardholders",
+    "expires": "20 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7253/media-250130102057.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/centauria-wild-udawalawa/product",
+    "name": "Centauria Wild Udawalawa",
+    "panel": "20% OFF*",
+    "location": "Udawalawa, Sri Lanka",
+    "description": "Reservations - 047 763 4630 / 076 360 0965\n20% off for BOC Credit & Debit Cardholders",
+    "expires": "20 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7251/media-250130101507.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/centauria-lake/product",
+    "name": "Centauria Lake",
+    "panel": "15% OFF*",
+    "location": "Embilipitiya, Sri Lanka",
+    "description": "Reservations - 077 765 3402 / 047 223 0514\n15% off for BOC Credit & Debit Cardholders",
+    "expires": "20 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7229/media-250127101048.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/lotus-estate-colombo/product",
+    "name": "Lotus Estate Colombo",
+    "panel": "20% OFF*",
+    "location": "Hokandara, Sri Lanka",
+    "description": "Reservations : 011 258 1132 | 077 959 4545\n20% off on full board, half board and bed & breakfast basis for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7144/media-241230113143.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/uppuveli-beach-by-dsk/product",
+    "name": "Uppuveli Beach By DSK",
+    "panel": "20% OFF*",
+    "location": "Trincomalee, Sri Lanka",
+    "description": "Reservations : 077 714 0488 / 074 411 0823\n20% off on full board basis for BOC Credit & Debit Cardholders",
+    "expires": "31 Mar 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/6832/media-240920083834.jpg"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/joes-resort-unawatuna/product",
+    "name": "Joe’s Resort Unawatuna",
+    "panel": "20% OFF*",
+    "location": "Unawatuna, Sri Lanka",
+    "description": "Reservations : 011 258 1132 | 077 959 4545\n20% off on full board, half board and bed & breakfast basis for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5144/media-230615100309.JPG"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/joes-resort-bentota/product",
+    "name": "Joe’s Resort Bentota",
+    "panel": "20% OFF*",
+    "location": "Bentota, Sri Lanka",
+    "description": "Reservations : 011 258 1132 | 077 959 4545\n20% off on full board, half board and bed & breakfast basis for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5142/media-230615095550.JPG"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/era-beach-thalpe/product",
+    "name": "Era Beach Thalpe",
+    "panel": "20% OFF*",
+    "location": "Thalpe, Sri Lanka",
+    "description": "Reservations : 011 258 1132 | 077 959 4545\n20% off on full board, half board and bed & breakfast basis for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5140/media-230615092025.JPG"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/sennya-resort/product",
+    "name": "Sennya Resort",
+    "panel": "35% OFF*",
+    "location": "Belihuloya, Sri Lanka",
+    "description": "35% off for BOC Credit & Debit Cardholders\nReservations : 077 313 8844",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5663/media-230905085216.JPG"
+  },
+  {
+    "categorySlug": "travel-and-leisure",
+    "url": "https://www.boc.lk/personal-banking/card-offers/travel-and-leisure/findmyfare/product",
+    "name": "Findmyfare",
+    "panel": "20% OFF*",
+    "description": "Flat 20% off on base fare to any destination on any airline for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5504/media-230819050945.jpg"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/spar-supermarket/product",
+    "name": "SPAR Supermarket",
+    "panel": "20% OFF*",
+    "description": "20% off on Selected Dairy Products for BOC Credit Cardholders\nOn Thursdays until 24th December 2026",
+    "expires": "24 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/8737/media-260429110804.jpg"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/keells/product",
+    "name": "Keells",
+    "panel": "25% OFF*",
+    "description": "25% off on Fresh Vegetables, Fruits, Seafood & Meat for BOC Credit Cardholders\nOn Thursdays from 03rd to 31st December 2026",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/6232/media-240403094135.JPG"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/mart-77/product",
+    "name": "Mart 77",
+    "panel": "7.5% OFF*",
+    "location": "Nawaloka Hospital, Colombo",
+    "description": "7.5% off on selected items for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/6169/media-240322105557.jpg"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/laugfs-supermarket/product",
+    "name": "Laugfs Supermarket",
+    "panel": "10% OFF*",
+    "description": "10% off on Total Bill for BOC Credit Cardholders\nOn Fridays until 25th December 2026",
+    "expires": "25 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/4597/media-230429122158.JPG"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/softlogic-glomark/product",
+    "name": "Softlogic Glomark",
+    "panel": "25% OFF*",
+    "description": "25% off on Total Bill for BOC Credit Cards & 15% off for Debit Cards\nOn 13th & 27th December 2026 | In-Stores & Online",
+    "expires": "27 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/4595/media-230429121625.JPG"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/arpico-supermarket/product",
+    "name": "Arpico Supermarket",
+    "panel": "20% OFF*",
+    "description": "20% off on Total Bill for BOC Credit Cardholders\nOn 08th & 22nd December 2026",
+    "expires": "22 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/4593/media-230429120049.JPG"
+  },
+  {
+    "categorySlug": "supermarkets",
+    "url": "https://www.boc.lk/personal-banking/card-offers/supermarkets/cargills-food-city/product",
+    "name": "Cargills Food City",
+    "panel": "25% OFF*",
+    "description": "25% off on Fresh Vegetables, Fruits & Seafood for BOC Credit Cardholders\nOn 02nd, 06th, 09th, 23rd, 27th & 30th December 2026",
+    "expires": "30 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/8591/media-260326111125.jpg"
+  },
+  {
+    "categorySlug": "lifestyle",
+    "url": "https://www.boc.lk/personal-banking/card-offers/lifestyle/clove-republic/product",
+    "name": "Clove Republic",
+    "panel": "10% OFF*",
+    "location": "Pitakotte, Sri Lanka",
+    "description": "Inquiries: 077 422 3430 / 077 497 9790 / 011 279 7979\n10% off on Premium Furniture, Decor & Elegant Interior Solutions for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9296/media-260924013211.jpg"
+  },
+  {
+    "categorySlug": "online",
+    "url": "https://www.boc.lk/personal-banking/card-offers/online/crazy-jets/product",
+    "name": "Crazy Jets",
+    "panel": "UP TO 12% OFF*",
+    "description": "Up to 12% off on base fare component of flight bookings for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7255/media-250130114727.jpg"
+  },
+  {
+    "categorySlug": "dining",
+    "url": "https://www.boc.lk/personal-banking/card-offers/dining/mama-roma-cafe-restaurant/product",
+    "name": "Mama Roma Cafe & Restaurant",
+    "panel": "20% OFF*",
+    "location": "Mount Lavinia, Sri Lanka",
+    "description": "Enjoy 20% OFF with BOC Credit Cards & 10% OFF with BOC Debit Cards\nFrom 09th November to 31st December 2026",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9594/media-261106034444.jpg"
+  },
+  {
+    "categorySlug": "dining",
+    "url": "https://www.boc.lk/personal-banking/card-offers/dining/chinese-lotus-lux/product",
+    "name": "Chinese Lotus Lux",
+    "panel": "15% OFF*",
+    "location": "Ratmalana, Sri Lanka",
+    "description": "15% off the Total Bill for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9356/media-261009091315.jpg"
+  },
+  {
+    "categorySlug": "health-beauty",
+    "url": "https://www.boc.lk/personal-banking/card-offers/health-beauty/siddhalepa-ayurveda-hospital/product",
+    "name": "Siddhalepa Ayurveda Hospital",
+    "panel": "20% OFF*",
+    "description": "20% discount on room rates for in-patients when paying with a BOC credit card",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/8281/media-260107043023.jpg"
+  },
+  {
+    "categorySlug": "health-beauty",
+    "url": "https://www.boc.lk/personal-banking/card-offers/health-beauty/siddhalepa-clinics/product",
+    "name": "Siddhalepa Clinics",
+    "panel": "15% OFF*",
+    "description": "15% off on treatment bills over Rs.10,000/- when paid with a BOC credit card",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/8279/media-260107041632.jpg"
+  },
+  {
+    "categorySlug": "automobile",
+    "url": "https://www.boc.lk/personal-banking/card-offers/automobile/kusum-tyres-wheel-alignment-centre/product",
+    "name": "Kusum Tyres & Wheel Alignment Centre",
+    "panel": "UP TO 50% OFF*",
+    "description": "Up to 50% off the list price on selected tyre brands for BOC Credit Cardholders\nInquiries: 071 066 9333 | 071 031 3616",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9345/media-261007090522.jpg"
+  },
+  {
+    "categorySlug": "automobile",
+    "url": "https://www.boc.lk/personal-banking/card-offers/automobile/supreme-motor-house/product",
+    "name": "Supreme Motor House",
+    "panel": "UP TO 35% OFF*",
+    "location": "Nugegoda, Sri Lanka",
+    "description": "Up to 35% off on Selected Items for BOC Credit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9341/media-261006102801.jpg"
+  },
+  {
+    "categorySlug": "automobile",
+    "url": "https://www.boc.lk/personal-banking/card-offers/automobile/toyotsu-lanka-pvt-ltd/product",
+    "name": "Toyotsu Lanka (Pvt) Ltd",
+    "panel": "UP TO 40% OFF*",
+    "description": "Up to 40% off on Selected Services & Items for BOC Credit & Debit Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9250/media-260908082029.jpg"
+  },
+  {
+    "categorySlug": "automobile",
+    "url": "https://www.boc.lk/personal-banking/card-offers/automobile/toyota-lanka/product",
+    "name": "Toyota Lanka",
+    "panel": "UP TO 70% OFF*",
+    "description": "Up to 70% savings on selected products & services for BOC Credit Cardholders\nFrom 01st November to 31st December 2026",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/5516/media-230819051554.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/stationery/product",
+    "name": "Stationery",
+    "description": "Enjoy 0% interest installment plans for 3 months on Stationery with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9598/media-261107114850.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/textiles-footwear/product",
+    "name": "Textiles & Footwear",
+    "description": "Enjoy 0% interest installment plans for 3 months on Textiles & Footwear with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9574/media-261105110151.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/air-tickets/product",
+    "name": "Air Tickets",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on air ticket purchases with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7867/media-250813010548.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/solar/product",
+    "name": "Solar",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on solar system purchases with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7865/media-250813010308.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/home-appliances/product",
+    "name": "Home Appliances",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on home appliance purchases with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7863/media-250813125737.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/health/product",
+    "name": "Health",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on healthcare expenses with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9376/media-261012041127.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/education/product",
+    "name": "Education",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on education expenses with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7859/media-250813124205.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/automobile/product",
+    "name": "Automobile",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on auto care expenses with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7855/media-250813123715.jpg"
+  },
+  {
+    "categorySlug": "zero-plans",
+    "url": "https://www.boc.lk/personal-banking/card-offers/zero-plans/insurance/product",
+    "name": "Insurance",
+    "description": "Enjoy 0% interest installment plans for up to 60 months on insurance premium payments with BOC Credit Cards",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/7857/media-250813124029.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/bc-website/product",
+    "name": "BC Website",
+    "panel": "20% OFF*",
+    "description": "Enjoy 20% off bills of LKR 4,000 and above for BOC Mastercard Cardholders",
+    "expires": "15 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9831/media-261207121145.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/bc-lifestyle-salon-services/product",
+    "name": "BC Lifestyle Salon Services",
+    "panel": "10% OFF",
+    "description": "Enjoy 10% off bills of LKR 10,000 and above for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9829/media-261207115008.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/imorich/product",
+    "name": "IMORICH",
+    "panel": "20% OFF*",
+    "location": "Keells Supermarkets",
+    "description": "20% Off IMORICH 1L Ice Cream Tubs at Keells Supermarkets for BOC Mastercard Cardholders",
+    "expires": "29 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9783/media-261204110834.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/shangri-la-health-club/product",
+    "name": "Shangri-La Health Club",
+    "panel": "Special Offer*",
+    "description": "Enroll in an annual membership & receive one bonus month free with your BOC Mastercard Cardholder",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9781/media-261204110126.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/cloe-cafe/product",
+    "name": "Cloe Cafe",
+    "panel": "10% OFF*",
+    "description": "10% off for BOC Mastercard Cardholders on All Dine-In Orders",
+    "expires": "26 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9779/media-261204105238.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/ministry-of-crab/product",
+    "name": "Ministry of Crab",
+    "panel": "20% OFF*",
+    "location": "Colombo 01, Sri Lanka",
+    "description": "20% off on Food for BOC Mastercard Cardholders",
+    "expires": "24 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9777/media-261204104045.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/noelines-wellness/product",
+    "name": "Noeline's Wellness",
+    "panel": "20% OFF*",
+    "location": "Colombo 06, Sri Lanka",
+    "description": "20% off on Any Wellness Service for BOC Mastercard Cardholders",
+    "expires": "15 Jan 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9775/media-261204103040.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/wishque-1/product",
+    "name": "Wishque",
+    "panel": "10% OFF*",
+    "description": "10% off on Wishque Cakes & Flowers for BOC Mastercard Cardholders",
+    "expires": "22 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9773/media-261204102154.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/baskin-robbins-1/product",
+    "name": "Baskin Robbins",
+    "panel": "15% OFF*",
+    "description": "15% off the Total Bill for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9771/media-261204100711.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/popeyes-1/product",
+    "name": "Popeyes",
+    "panel": "15% OFF*",
+    "description": "15% off the Total Bill for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9769/media-261204100613.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/burger-king-1/product",
+    "name": "Burger King",
+    "panel": "15% OFF*",
+    "description": "15% off the Total Bill for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9763/media-261204100321.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/delifrance-1/product",
+    "name": "Delifrance",
+    "panel": "15% OFF*",
+    "description": "15% off the Total Bill for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9767/media-261204100507.jpg"
+  },
+  {
+    "categorySlug": "mastercard-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/mastercard-offers/crystal-jade/product",
+    "name": "Crystal Jade",
+    "panel": "15% OFF*",
+    "location": "One Galle Face Mall, Sri Lanka",
+    "description": "15% off the Total Bill for BOC Mastercard Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9765/media-261204100426.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/tap-into-feeling-your-best-with-your-boc-visa-card/product",
+    "name": "Tap into feeling your best with your BOC Visa Card",
+    "panel": "UP TO 25% OFF*",
+    "description": "Up to 25% off for BOC Visa Cardholders",
+    "expires": "31 Jan 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9714/media-261130055641.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/tap-into-your-next-getaway-with-your-boc-visa-card/product",
+    "name": "Tap into your next getaway with your BOC Visa Card",
+    "panel": "UP TO 20% OFF*",
+    "description": "Up to 20% off for BOC Visa Cardholders",
+    "expires": "31 Jan 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9712/media-261130055605.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/tap-into-a-treat-for-yourself-with-your-boc-visa-card/product",
+    "name": "Tap into a treat for yourself with your BOC Visa Card",
+    "panel": "UP TO 25% OFF*",
+    "description": "Up to 25% off for BOC Visa Cardholders",
+    "expires": "31 Jan 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9710/media-261130055534.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/tap-into-something-delicious-with-your-boc-visa-card/product",
+    "name": "Tap into something delicious with your BOC Visa Card",
+    "panel": "UP TO 25% OFF*",
+    "description": "Up to 25% off for BOC Visa Cardholders",
+    "expires": "31 Jan 2027",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9708/media-261130055449.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/discover-taiwans-finest-with-visa/product",
+    "name": "Discover Taiwan's Finest with Visa",
+    "panel": "UP TO 10% OFF*",
+    "description": "Up to 10% for BOC Visa Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9724/media-261201083940.png"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/discover-singapore-with-visa-exclusive-june-privileges-awaits/product",
+    "name": "Discover Singapore with Visa: Exclusive June Privileges Awaits",
+    "panel": "UP TO 20% OFF*",
+    "description": "Up to 20% off for BOC Visa Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9722/media-261201083855.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/experience-thailand-an-iconic-visa-destination/product",
+    "name": "Experience Thailand: An Iconic Visa Destination",
+    "panel": "UP TO 30% OFF*",
+    "description": "Up to 30% off for BOC Visa Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9720/media-261201083732.jpg"
+  },
+  {
+    "categorySlug": "visa-offers",
+    "url": "https://www.boc.lk/personal-banking/card-offers/visa-offers/experience-korea-in-style-exclusive-offers-on-iconic-attractions/product",
+    "name": "Experience Korea in style: Exclusive offers on iconic attractions",
+    "panel": "UP TO 30% OFF*",
+    "description": "Up to 30% off for BOC Visa Cardholders",
+    "expires": "31 Dec 2026",
+    "image": "https://s3.ap-southeast-1.amazonaws.com/static.boc.lk/9718/media-261201083541.jpg"
+  }
+]

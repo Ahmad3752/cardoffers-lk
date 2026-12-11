@@ -18,7 +18,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | Poster images + PDFs | needs-ai-extraction |
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
 | Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
-| BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers` → `/.../<cat>/<merchant>/product` | HTML | 403 from cloud elsewhere |
+| BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers/<category>` (+ `?page=N` JSON) | HTML + site JSON | adapter-done |
 | NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` → `/promotions/<slug>` | HTML | 403 from cloud elsewhere |
 | HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | todo |
 | Standard Chartered (`scb`) | `https://www.sc.com/lk/` offers pages | HTML / emails | todo |
@@ -157,6 +157,19 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - Samples saved in `scrapers/fixtures/cargills/samples/` (2 posters and 1 PDF). Plan: send each poster to Claude Haiku
   ("merchant, discount, valid until, cards"), keyed by the image URL so unchanged posters are not read twice.
 - Unlock: the AI extraction step (not built yet).
+
+## Bank of Ceylon: notes (checked 11 Dec 2026)
+
+- Works from this machine (the old "403 from cloud" note came from another network). `/personal-banking/card-offers` links one page per
+  category: travel-and-leisure, supermarkets, lifestyle, online, dining, health-beauty, automobile, plus the groupings zero-plans,
+  mastercard-offers and visa-offers.
+- Each category page shows 6 offers; the page's own "more offers" button calls the **same URL with `?page=N`** and gets JSON
+  `{ "html": "<a class=product>...", "finish": bool }` (needs the `X-Requested-With: XMLHttpRequest` header it sends itself).
+  Loop until `finish`. 68 offers over all categories (the main page lists the same 68).
+- A card has everything (no detail pages): panel text ("UP TO" / "42% OFF*"), shop, `.location-name`, description (card types in prose:
+  "for BOC Credit & Debit Cardholders"), "Expiration date" row, image on `s3.ap-southeast-1.amazonaws.com/static.boc.lk`, and the
+  `/<category>/<shop>/product` link. No start dates.
+- Network and plan pages repeat shop offers; we keep the copy from the shop category. About 16 s per run.
 
 ---
 
