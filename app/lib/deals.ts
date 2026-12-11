@@ -109,7 +109,9 @@ export function formatDays(days: string[] | "all"): string | undefined {
   return `${days.map((d) => DAY_NAMES[d] ?? d).join(", ")} only`;
 }
 
-export function formatCards(d: Pick<Deal, "cardKinds" | "cardNetworks" | "cardTiers">): string {
+export function formatCards(d: Pick<Deal, "cardKinds" | "cardNetworks" | "cardTiers"> & { eligibilityUncertain?: boolean | null }): string {
+  // The bank did not say which cards get it: say so instead of implying "all cards".
+  if (d.eligibilityUncertain) return "Cards not stated by the bank";
   const cap = (s: string) => (s === "amex" ? "Amex" : s === "unionpay" ? "UnionPay" : s === "jcb" ? "JCB" : s[0]!.toUpperCase() + s.slice(1));
   const kinds = d.cardKinds.length === 2 || d.cardKinds.length === 0 ? "Credit & debit" : cap(d.cardKinds[0]!);
   const extra = [...d.cardNetworks, ...d.cardTiers].map(cap).join(" ");

@@ -2,7 +2,8 @@ import { CATEGORIES } from "@cardoffers/shared";
 import Link from "next/link";
 import { MerchantList } from "@/components/MerchantList";
 import { CATEGORY_LABELS, groupByMerchant } from "@/lib/deals";
-import { categoryCounts, enabledBanks, type Filters, findOffers, isCategory, todayColombo } from "@/lib/queries";
+import { sortCards } from "@/lib/cards";
+import { categoryCounts, enabledBanks, type Filters, findOffers, isCategory, pickerCards, todayColombo } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ function readFilters(sp: Search): Filters {
   return {
     q,
     bank: one(sp.bank),
+    card: one(sp.card),
     // Searching looks everywhere; browsing starts at dining.
     category: isCategory(category) ? category : category === "all" || q ? "all" : "dining",
     kind: kind === "credit" || kind === "debit" ? kind : undefined,
@@ -30,6 +32,7 @@ function hrefWith(f: Filters, change: Partial<Filters>): string {
   if (next.q) p.set("q", next.q);
   if (next.category) p.set("category", next.category);
   if (next.bank) p.set("bank", next.bank);
+  if (next.card) p.set("card", next.card);
   if (next.kind) p.set("kind", next.kind);
   if (next.today) p.set("today", "1");
   const s = p.toString();
@@ -41,7 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const f = readFilters(sp);
   // Render a page of places at a time; the full list is ~1,000 places and megabytes of HTML.
   const shown = Math.min(Math.max(Number(one(sp.show)) || PAGE, PAGE), 2000);
-  const [rows, counts, banks] = await Promise.all([findOffers(f), categoryCounts(f), enabledBanks()]);
+  const [rows, counts, banks, allCards] = await Promise.all([findOffers(f), categoryCounts(f), enabledBanks(), pickerCards()]);
   const { date: today } = todayColombo();
   const groups = groupByMerchant(rows);
   const visible = groups.slice(0, shown);
@@ -92,6 +95,23 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
                   {b.name}
                 </option>
               ))}
+            </select>
+            <label className="sr-only" htmlFor="card">
+              My card
+            </label>
+            <select id="card" name="card" defaultValue={f.card ?? ""} className="max-w-[16rem] rounded-lg border border-mist bg-white px-2 py-2">
+              <option value="">Any card</option>
+              {banks
+                .filter((b) => allCards.some((c) => c.bankId === b.id))
+                .map((b) => (
+                  <optgroup key={b.id} label={b.name}>
+                    {sortCards(allCards.filter((c) => c.bankId === b.id)).map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
             </select>
             <label className="sr-only" htmlFor="kind">
               Card type

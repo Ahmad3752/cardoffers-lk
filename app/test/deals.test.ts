@@ -87,6 +87,10 @@ describe("formatDays", () => {
 });
 
 describe("formatCards", () => {
+  it("says so when the bank did not state which cards", () => {
+    expect(formatCards({ cardKinds: [], cardNetworks: [], cardTiers: [], eligibilityUncertain: true })).toBe("Cards not stated by the bank");
+  });
+
   it("describes card kinds, networks and tiers", () => {
     expect(formatCards(deal({ cardKinds: ["credit"] }))).toBe("Credit cards");
     expect(formatCards(deal({ cardKinds: [] }))).toBe("Credit & debit cards");

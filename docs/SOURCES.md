@@ -232,6 +232,22 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - The same offer sits in several categories and in both card types: merged by URL, with every card type it was listed under (credit, debit).
 - 358 offers: percent 190, installment 151 (0% plans), other 17. Most "Seylan cards" offers name Visa Gold / Platinum / Mastercard Titanium in the terms.
 
+## Card list (`data/cards.json`): sources (11 Dec 2026)
+
+One entry per card a person can pick: `id` (`<bankId>-<slug>`), `bankId`, `name`, `kind` (credit, debit, prepaid), optional `network` and `tier`.
+Tiers, lowest first: classic, gold, titanium, platinum, signature, world, infinite, world-elite, corporate.
+
+| Bank | Source | How complete |
+|---|---|---|
+| HNB | product pages in `https://www.hnb.lk/sitemap.xml` (`/personal/cards/hnb-credit-cards/...`, co-branded, affinity, corporate, `hnb-debit-card`) | all products; school/club affinity cards are one entry |
+| Seylan | "Cards" menu on `https://www.seylan.lk` (7 credit, 7 debit, pre-paid and travel cards) | all products in the menu |
+| NDB | `https://www.ndbbank.com/cards/credit-cards`, `/cards/debit-cards` (Platinum, Signature, Infinite tiers, debit) | tiers only; affinity cards not listed |
+| DFCC, People's Bank, NSB, BOC, Nations Trust | their card product pages could not be read from this machine (JavaScript pages or empty) | **generic only**: credit by network and one debit card; refine when someone checks the bank's cards page |
+
+An offer names who it is for in `appliesTo` (all-credit, all-debit, all-cards or specific) plus `eligibilityUncertain`. `offer_cards` links each live offer
+to the cards of its bank that get it; an offer that does not say stays linked to every card of its bank, and a "specific" offer that fits none of our
+cards is linked to every card of the right kind, so no offer is hidden wrongly.
+
 ---
 
 ## Rules reminder

@@ -1,17 +1,20 @@
 import "server-only";
 import { db } from "@cardoffers/db";
-import { banks, offers, scrapeRuns } from "@cardoffers/db/schema";
+import { banks, cards, offerCards, offers, scrapeRuns } from "@cardoffers/db/schema";
 import { type Category, CATEGORIES, toIsoDateColombo } from "@cardoffers/shared";
 import { and, asc, desc, eq, gte, isNull, like, lte, or, type SQL, sql } from "drizzle-orm";
 
 export type OfferRow = typeof offers.$inferSelect;
 export type BankRow = typeof banks.$inferSelect;
+export type CardRow = typeof cards.$inferSelect;
 
 export interface Filters {
   q?: string;
   bank?: string;
   category?: Category | "all";
   kind?: "credit" | "debit";
+  /** A card id from data/cards.json: only offers that card gets (offers that do not say which cards stay). */
+  card?: string;
   /** Only offers usable today (started, and valid on today's weekday). */
   today?: boolean;
 }
@@ -35,6 +38,9 @@ function filterConditions(f: Filters, date: string, weekday: string, withCategor
   if (withCategory && f.category && f.category !== "all") conds.push(eq(offers.category, f.category));
   // Empty card_kinds means the bank didn't say: treat as every card.
   if (f.kind) conds.push(or(eq(offers.cardKinds, sql`'[]'`), like(offers.cardKinds, `%"${f.kind}"%`))!);
+  if (f.card) {
+    conds.push(sql`exists (select 1 from ${offerCards} where ${offerCards.offerId} = ${offers.id} and ${offerCards.cardId} = ${f.card})`);
+  }
   if (f.today) {
     conds.push(or(isNull(offers.validFrom), lte(offers.validFrom, date))!);
     conds.push(or(eq(offers.days, sql`'"all"'`), like(offers.days, `%"${weekday}"%`))!);
@@ -56,7 +62,7 @@ export async function findOffers(f: Filters, now = new Date()): Promise<OfferRow
     .from(offers)
     .where(and(...filterConditions(f, date, weekday, true)))
     .orderBy(asc(offers.merchantName))
-    .limit(3000);
+    .limit(10000);
 }
 
 /** Live offer counts per category for the current filters (ignoring the category filter itself). */
@@ -72,6 +78,15 @@ export async function categoryCounts(f: Filters, now = new Date()): Promise<Map<
 
 export async function enabledBanks(): Promise<BankRow[]> {
   return db.select().from(banks).where(eq(banks.enabled, true)).orderBy(asc(banks.shortName));
+}
+
+/** Cards of the enabled banks, for the picker. */
+export async function pickerCards(): Promise<CardRow[]> {
+  return db
+    .select({ id: cards.id, bankId: cards.bankId, name: cards.name, kind: cards.kind, network: cards.network, tier: cards.tier })
+    .from(cards)
+    .innerJoin(banks, eq(banks.id, cards.bankId))
+    .where(eq(banks.enabled, true));
 }
 
 export async function getBank(id: string): Promise<BankRow | undefined> {
