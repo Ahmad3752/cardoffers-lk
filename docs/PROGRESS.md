@@ -8,7 +8,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | DFCC | done | 153 | RSC payload of the Visa + Mastercard pages; no debit offers found; ~27 offers fall in category other | no |
 | People's Bank | done | 539 | category pages (credit + debit); REST API 403 so not used; ~2.5 min run | no |
 | NDB | done | 198 | list page + 198 detail pages (~1.7 min run) | no |
-| Seylan | todo | | | |
+| Seylan | done | 358 | category pages (credit+debit) + 358 offer pages for dates and terms (~12 min run) | no |
 | Pan Asia | blocked | 0 | Sucuri JavaScript challenge (307 'You are being redirected') instead of the page | no |
 | Union Bank | blocked | 0 | Imperva/Incapsula JavaScript challenge, no offers in the response | no |
 | Cargills | needs-ai-extraction | 0 | Offers are poster images + T&C PDFs, no text in the HTML; samples in fixtures/cargills/samples | no (needs AI extraction, built later) |

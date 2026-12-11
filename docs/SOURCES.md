@@ -12,7 +12,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | DFCC (`dfcc`) | `https://www.dfcc.lk/cards/credit-card-offers/visa-offers`, `.../mastercard-offers` | Next.js page payload (not WordPress) | adapter-done |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` (+ `/offer-details/<id>`) | HTML, list + detail pages | adapter-done |
-| Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
+| Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards/<category>?type[]=credit_card` (+ offer pages) | HTML, list + detail pages | adapter-done |
 | Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | blocked (Sucuri JS challenge) |
 | Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | blocked (Incapsula JS challenge) |
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | Poster images + PDFs | needs-ai-extraction |
@@ -218,6 +218,19 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   Paste it here **after deleting any `Cookie` header** (and any token). Also copy the `offer-catergories` response if it has content.
   With that, writing the adapter is quick: the response shape and field list are in the table above (`company_name`, `description`,
   `expire_on`, `cards_new[]`, ...).
+
+## Seylan: notes (checked 11 Dec 2026)
+
+- Laravel site. `/promotions/cards/<category>?type[]=credit_card` (or `debit_card`) lists **6 offers a page**; the number of pages is in the pager links
+  (`&page=N`, written `&amp;page=N` in the HTML). Categories come from the links on `/promotions/cards?type[]=credit_card`
+  (supermarket, dining, style, electronics, lifestyle, local-travel, overseas-travel, health, wellness, salon-spa, auto, solar, education, ...).
+- A list card has: shop, a **cut-off** one-line summary ("Up to 25% off for Seylan Credit & Debit Cards..."), picture, and a "Read more" link.
+  The "add to calendar" link holds placeholder dates (April 2023) on most cards: ignored.
+- Each offer's own page (about 250 KB, 2 s) has the full headline (`p.h44`), **Details / Promotions** (the validity sentence: "Valid every Saturday
+  until 26th December 2026", "15th November - 25th December 2026") and **Terms and Conditions** (card list, minimum bill, maximum discount,
+  outlets). We fetch all 358 (two at a time): about 12 minutes for a full run.
+- The same offer sits in several categories and in both card types: merged by URL, with every card type it was listed under (credit, debit).
+- 358 offers: percent 190, installment 151 (0% plans), other 17. Most "Seylan cards" offers name Visa Gold / Platinum / Mastercard Titanium in the terms.
 
 ---
 
