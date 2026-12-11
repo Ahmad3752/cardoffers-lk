@@ -39,7 +39,7 @@ describe("parseCapLkr", () => {
     expect(parseCapLkr(input)).toBe(expected);
   });
 
-  it.each([["20% off on total bill"], ["Up to 20% off"], ["bills above Rs 2,500"], [undefined]])(
+  it.each([["20% off on total bill"], ["Up to 20% off"], ["bills above Rs 2,500"], ["Maximum LKR 1 mn."], ["Maximum LKR 2 million"], [undefined]])(
     "%s -> undefined",
     (input) => {
       expect(parseCapLkr(input)).toBeUndefined();

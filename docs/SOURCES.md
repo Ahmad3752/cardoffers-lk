@@ -10,8 +10,8 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
 | HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
 | DFCC (`dfcc`) | `https://www.dfcc.lk/cards/credit-card-offers/visa-offers`, `.../mastercard-offers` | Next.js page payload (not WordPress) | adapter-done |
-| People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/special-offers/` → category pages → `/promotion/<slug>/` | HTML, detail pages | todo |
-| NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` | HTML | todo |
+| People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
+| NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` (+ `/offer-details/<id>`) | HTML, list + detail pages | adapter-done |
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
 | Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | todo |
 | Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | todo |
@@ -105,6 +105,29 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - No category field: guessed from name + text (still ~27 "other"). Many Visa offers are **overseas** (Thailand, Singapore, Malaysia,
   Taiwan) and some are perks (lounge access, tier upgrades), not discounts: those are offerType `other`.
 - `/cards/debit-card-offers` has no offers in its payload, so DFCC debit offers are not scraped. Run time: about 1.5 s.
+
+## People's Bank: notes (checked 11 Dec 2026)
+
+- WordPress, but `/wp-json/` answers **403**, so we do not use it. The public category pages are enough:
+  `/promotion-category/<slug>/` lists **every** offer of the category (credit and debit together; `?cardType=` only filters,
+  `/page/2/` repeats page 1) as `article.offer-card`. Slugs come from links on `/special-offers/` and on the category pages
+  (restaurants, travel, clothing, leisure, online-stores, home-care-electronics, supermarkets, jewellers, shoes-leather, auto-mobile,
+  others, entertainment, wellness, plus the network pages visa and mastercard).
+- One card has everything, so no detail pages are fetched: `.discount-badge`, `.promo-short` (shop), the share button's
+  `data-title` ("Shop – 30% Off – Credit", the suffix is the card kind), `data-description`, `data-location`,
+  `data-start-display` / `data-end-display` ("December 31, 2026"), `data-permalink`, and `.offer-image img`.
+- Quirks: some cards repeat the whole headline as the shop name; about 170 offers have no range, only named days such as
+  "(28th, 29th November & 21st, 22nd December 2026)", which we keep in the description and end on the last day;
+  many pictures are the bank's generic logo (dropped); "leisure" mixes hotels, spas and cinemas, so it is split by text.
+- Slow site: about 20 s per category page, so a full run takes about 2.5 minutes. 539 offers.
+
+## NDB: notes (checked 11 Dec 2026)
+
+- `/cards/card-offers` lists all 198 offers as cards linking to `/cards/card-offers/offer-details/<id>`. Plain HTML.
+- Card: banner and merchant-logo images, headline (`h5.card-title`), merchant (`p.card-title`), card text (`p.text-muted`), date line.
+- Detail page (about 90 KB): breadcrumb category, "Offer valid period : ...", "Type:", **Special Conditions** (Minimum Bill, Maximum Discount,
+  exclusions), then address and hotline. We fetch every detail page (about 1.5 minutes) because its validity is fresher than the list's.
+- Installment offers carry "Maximum LKR 1 mn" in the conditions: a transaction limit, not a discount cap (`parseCapLkr` now ignores "mn" amounts).
 
 ---
 

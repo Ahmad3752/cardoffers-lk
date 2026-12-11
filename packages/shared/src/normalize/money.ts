@@ -1,7 +1,7 @@
 /** Currency prefix as written by Sri Lankan banks: "Rs.", "Rs", "LKR", "Rs/-". */
 const CUR = String.raw`(?:rs\.?\/?-?|lkr|rupees)\s*`;
-/** An amount with optional thousands separators and decimals: "5,000", "2500.00". */
-const AMT = String.raw`(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?`;
+/** An amount with optional thousands separators and decimals: "5,000", "2500.00". Not "Rs. 1 mn": that is a million. */
+const AMT = String.raw`(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\d|\s*(?:mn|mio|million|billion|bn)\b)`;
 
 /** "5,000" -> 5000. Rounds to whole rupees. */
 export function parseLkrAmount(raw: string): number | undefined {
