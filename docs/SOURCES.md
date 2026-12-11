@@ -13,8 +13,8 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` (+ `/offer-details/<id>`) | HTML, list + detail pages | adapter-done |
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
-| Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | todo |
-| Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | todo |
+| Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | blocked (Sucuri JS challenge) |
+| Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | blocked (Incapsula JS challenge) |
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | HTML | todo |
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
 | Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
@@ -137,6 +137,15 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   the offer picture.
 - Mostly old posts: validity is free text ("Offer period : 1st to 31st December 2025") read with `parseValidity`; most are already
   expired, and a few have no dates at all. Almost all are **debit card** offers. Low value, kept for completeness.
+
+## Pan Asia and Union Bank: blocked (checked 11 Dec 2026)
+
+- **Pan Asia** (`https://www.pabcbank.com/card-offers/`): answers `307 Temporary Redirect` with a Sucuri Cloudproxy page ("You are being
+  redirected... Javascript is required") instead of the offers. It only lets browsers that run its JavaScript test through.
+- **Union Bank** (`https://www.unionb.com/credit-cards-offers/`, and its `/wp-json/`): answers 200 with a tiny Imperva/Incapsula page
+  (`/_Incapsula_Resource`) that sets cookies and needs JavaScript. No offers in the response.
+- Per our rules this is `blocked`: no running the challenge script, no faked browser. What would unlock it: the bank allowing our honest
+  User-Agent (ask them), or a data feed from the bank. Until then both stay out of the app.
 
 ---
 

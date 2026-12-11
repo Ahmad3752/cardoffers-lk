@@ -9,8 +9,8 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | People's Bank | done | 539 | category pages (credit + debit); REST API 403 so not used; ~2.5 min run | no |
 | NDB | done | 198 | list page + 198 detail pages (~1.7 min run) | no |
 | Seylan | todo | | | |
-| Pan Asia | todo | | | |
-| Union Bank | todo | | | |
+| Pan Asia | blocked | 0 | Sucuri JavaScript challenge (307 'You are being redirected') instead of the page | no |
+| Union Bank | blocked | 0 | Imperva/Incapsula JavaScript challenge, no offers in the response | no |
 | Cargills | todo | | | |
 | NSB | done | 22 | WordPress posts + post pages; mostly expired debit offers; REST API 500 so not used | no |
 | HSBC | todo | | | |
