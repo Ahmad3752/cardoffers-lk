@@ -1,0 +1,294 @@
+[
+  {
+    "id": "hnb-visa-gold",
+    "bankId": "hnb",
+    "name": "HNB Visa Gold",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "gold"
+  },
+  {
+    "id": "hnb-visa-platinum",
+    "bankId": "hnb",
+    "name": "HNB Visa Platinum",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "platinum"
+  },
+  {
+    "id": "hnb-visa-signature",
+    "bankId": "hnb",
+    "name": "HNB Visa Signature",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "signature"
+  },
+  {
+    "id": "hnb-visa-infinite",
+    "bankId": "hnb",
+    "name": "HNB Visa Infinite",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "infinite"
+  },
+  {
+    "id": "hnb-mastercard-world",
+    "bankId": "hnb",
+    "name": "HNB World Mastercard",
+    "kind": "credit",
+    "network": "mastercard",
+    "tier": "world"
+  },
+  {
+    "id": "hnb-prestige-prime",
+    "bankId": "hnb",
+    "name": "HNB Prestige Prime",
+    "kind": "credit"
+  },
+  {
+    "id": "hnb-toyota",
+    "bankId": "hnb",
+    "name": "HNB Toyota Co-branded",
+    "kind": "credit"
+  },
+  {
+    "id": "hnb-affinity",
+    "bankId": "hnb",
+    "name": "HNB Affinity Credit Card",
+    "kind": "credit"
+  },
+  {
+    "id": "hnb-corporate",
+    "bankId": "hnb",
+    "name": "HNB Corporate and Business Credit Card",
+    "kind": "credit",
+    "tier": "corporate"
+  },
+  {
+    "id": "hnb-debit",
+    "bankId": "hnb",
+    "name": "HNB Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "seylan-visa-gold",
+    "bankId": "seylan",
+    "name": "Seylan Visa Gold",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "gold"
+  },
+  {
+    "id": "seylan-mastercard-freedom",
+    "bankId": "seylan",
+    "name": "Seylan Mastercard Freedom",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "seylan-visa-platinum",
+    "bankId": "seylan",
+    "name": "Seylan Visa Platinum",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "platinum"
+  },
+  {
+    "id": "seylan-visa-corporate",
+    "bankId": "seylan",
+    "name": "Seylan Visa Corporate",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "corporate"
+  },
+  {
+    "id": "seylan-world-mastercard",
+    "bankId": "seylan",
+    "name": "Seylan World Mastercard",
+    "kind": "credit",
+    "network": "mastercard",
+    "tier": "world"
+  },
+  {
+    "id": "seylan-visa-signature",
+    "bankId": "seylan",
+    "name": "Seylan Visa Signature",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "signature"
+  },
+  {
+    "id": "seylan-visa-infinite",
+    "bankId": "seylan",
+    "name": "Seylan Visa Infinite",
+    "kind": "credit",
+    "network": "visa",
+    "tier": "infinite"
+  },
+  {
+    "id": "seylan-debit-visa-classic",
+    "bankId": "seylan",
+    "name": "Seylan Visa Classic Debit",
+    "kind": "debit",
+    "network": "visa",
+    "tier": "classic"
+  },
+  {
+    "id": "seylan-debit-visa-platinum",
+    "bankId": "seylan",
+    "name": "Seylan Visa Platinum Debit",
+    "kind": "debit",
+    "network": "visa",
+    "tier": "platinum"
+  },
+  {
+    "id": "seylan-debit-mastercard-platinum",
+    "bankId": "seylan",
+    "name": "Seylan Mastercard Platinum Debit",
+    "kind": "debit",
+    "network": "mastercard",
+    "tier": "platinum"
+  },
+  {
+    "id": "seylan-debit-accelerate",
+    "bankId": "seylan",
+    "name": "Seylan Accelerate Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "seylan-debit-harasara",
+    "bankId": "seylan",
+    "name": "Seylan Mastercard Harasara Debit",
+    "kind": "debit",
+    "network": "mastercard"
+  },
+  {
+    "id": "seylan-debit-teens",
+    "bankId": "seylan",
+    "name": "Seylan Teens Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "seylan-debit-business",
+    "bankId": "seylan",
+    "name": "Seylan Business Debit Card",
+    "kind": "debit",
+    "tier": "corporate"
+  },
+  {
+    "id": "seylan-prepaid",
+    "bankId": "seylan",
+    "name": "Seylan Pre-Paid and Travel Cards",
+    "kind": "prepaid"
+  },
+  {
+    "id": "ndb-platinum",
+    "bankId": "ndb",
+    "name": "NDB Platinum Credit Card",
+    "kind": "credit",
+    "tier": "platinum"
+  },
+  {
+    "id": "ndb-signature",
+    "bankId": "ndb",
+    "name": "NDB Signature Credit Card",
+    "kind": "credit",
+    "tier": "signature"
+  },
+  {
+    "id": "ndb-infinite",
+    "bankId": "ndb",
+    "name": "NDB Infinite Credit Card",
+    "kind": "credit",
+    "tier": "infinite"
+  },
+  {
+    "id": "ndb-debit",
+    "bankId": "ndb",
+    "name": "NDB Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "dfcc-visa-credit",
+    "bankId": "dfcc",
+    "name": "DFCC Visa Credit Card",
+    "kind": "credit",
+    "network": "visa"
+  },
+  {
+    "id": "dfcc-mastercard-credit",
+    "bankId": "dfcc",
+    "name": "DFCC Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "dfcc-debit",
+    "bankId": "dfcc",
+    "name": "DFCC Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "peoples-bank-visa-credit",
+    "bankId": "peoples-bank",
+    "name": "People's Visa Credit Card",
+    "kind": "credit",
+    "network": "visa"
+  },
+  {
+    "id": "peoples-bank-mastercard-credit",
+    "bankId": "peoples-bank",
+    "name": "People's Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "peoples-bank-debit",
+    "bankId": "peoples-bank",
+    "name": "People's Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "nsb-credit",
+    "bankId": "nsb",
+    "name": "NSB Credit Card",
+    "kind": "credit"
+  },
+  {
+    "id": "nsb-debit",
+    "bankId": "nsb",
+    "name": "NSB Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "boc-credit",
+    "bankId": "boc",
+    "name": "BOC Credit Card",
+    "kind": "credit"
+  },
+  {
+    "id": "boc-debit",
+    "bankId": "boc",
+    "name": "BOC Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "ntb-amex-credit",
+    "bankId": "ntb",
+    "name": "Nations Trust American Express Credit Card",
+    "kind": "credit",
+    "network": "amex"
+  },
+  {
+    "id": "ntb-credit",
+    "bankId": "ntb",
+    "name": "Nations Trust Visa and Mastercard Credit Card",
+    "kind": "credit"
+  },
+  {
+    "id": "ntb-debit",
+    "bankId": "ntb",
+    "name": "Nations Trust Debit Card",
+    "kind": "debit"
+  }
+]

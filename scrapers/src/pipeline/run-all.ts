@@ -8,7 +8,7 @@ import { BlockedError, PoliteHttp } from "../lib/http";
 import { loadFixture, saveRaw } from "../lib/raw";
 import { finalizeOffers } from "./normalize";
 import { checkSanity } from "./sanity";
-import { lastGoodCount, recordRun, saveOffers } from "./save";
+import { lastGoodCount, recordRun, saveOffers, syncOfferCards } from "./save";
 import { type BankSummary, type CliOptions, formatSummary, parseArgs } from "./cli";
 
 export { formatSummary, parseArgs };
@@ -41,6 +41,7 @@ async function runBank(adapter: BankAdapter, opts: CliOptions, http: PoliteHttp)
     }
 
     const saved = await saveOffers(db, bankId, offers, today);
+    await syncOfferCards(db, bankId);
     await recordRun(db, { bankId, startedAt, status: "ok", offersFound: offers.length, offersSaved: offers.length });
     return { ...base, status: "ok", found: offers.length, ...saved, ms: Date.now() - started };
   } catch (err) {

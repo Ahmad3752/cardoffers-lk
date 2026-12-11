@@ -68,6 +68,10 @@ export const offers = sqliteTable(
     cardNetworks: json<string[]>("card_networks").notNull(),
     cardTiers: json<string[]>("card_tiers").notNull(),
     eligibilityText: text("eligibility_text"),
+    /** all-credit | all-debit | all-cards | specific (see classifyEligibility). */
+    appliesTo: text("applies_to"),
+    /** True when the bank did not say which cards: the offer stays visible for every card. */
+    eligibilityUncertain: integer("eligibility_uncertain", { mode: "boolean" }),
     city: text("city"),
     location: text("location"),
     validFrom: text("valid_from"),

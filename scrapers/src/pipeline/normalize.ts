@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Offer } from "@cardoffers/shared";
+import { classifyEligibility, Offer } from "@cardoffers/shared";
 import type { OfferDraft } from "../adapters/types";
 
 /** Hash of the offer's content, so unchanged offers only bump `lastSeen`. Key order independent. */
@@ -26,7 +26,9 @@ export function finalizeOffers(drafts: OfferDraft[], today: string): { offers: O
   const rejected: Rejection[] = [];
   const seen = new Set<string>();
   for (const draft of drafts) {
-    const parsed = Offer.safeParse({ ...draft, rawHash: hashOffer(draft), firstSeen: today, lastSeen: today });
+    // Who the offer is for is derived once here, so every bank gets it and it is part of the hash.
+    const withEligibility: OfferDraft = { ...draft, ...classifyEligibility(draft) };
+    const parsed = Offer.safeParse({ ...withEligibility, rawHash: hashOffer(withEligibility), firstSeen: today, lastSeen: today });
     if (!parsed.success) {
       rejected.push({
         id: String((draft as { id?: unknown }).id ?? "?"),
