@@ -20,5 +20,11 @@
     "scrape": "npm run scrape --workspace scrapers --",
     "db:push": "npm run db:push --workspace db",
     "dev": "npm run dev --workspace app"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
