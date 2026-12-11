@@ -9,7 +9,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 |---|---|---|---|
 | Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
 | HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
-| DFCC (`dfcc`) | `https://www.dfcc.lk/cards/card-offers`, `/cards/credit-card-offers`, `/cards/cards/visa-offers`, `/cards/cards/mastercard-offers` | HTML (WordPress — check `/wp-json/`) | todo |
+| DFCC (`dfcc`) | `https://www.dfcc.lk/cards/dfcc-card-offers/today-promotions`, `/cards/credit-card-offers/visa-offers` … | Next.js page payload (not WordPress) | partly verified |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/special-offers/` → category pages → `/promotion/<slug>/` | HTML, detail pages | todo |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` | HTML | todo |
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
@@ -80,6 +80,23 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - Quirks: `merchant` is sometimes a logo label ("HNB CC logo", "Pizza Hut New") → adapter takes "at X" from the title
   / strips " New". Caps and minimum spends are usually in the terms, not the offer text.
 - A full run is ~1,340 requests (categories + lists + one detail per offer) ≈ 6–11 min at 2 req/host, 500 ms apart.
+
+---
+
+## DFCC — notes (checked 11 Dec 2026)
+
+- **Not WordPress**: `/wp-json/` redirects (308). The site is Next.js (App Router); offers are **not** in the HTML
+  and there is no client-side API call: they are embedded in the page's React Server Components payload
+  (`self.__next_f.push([...])` script tags) as props such as `todayPromotionData` / `creditCardOffersData`.
+- `/cards/card-offers` and `/cards/dfcc-card-offers/credit-card-offers` are hub pages (0 offers in payload).
+  `/cards/dfcc-card-offers/today-promotions` contains `card-offers-block` blocks whose `children[].content` is:
+  `{ offer_name, shop_category, category: "Credit Card", offercategory: "Visa Offers", cardType: "Visa",
+  discount: { en: "10%" }, start_date, expire_date (ISO, UTC 18:29 = 23:59 Colombo), short_description: { en },
+  linkpage: { en: "<slug>" }, show_offer_expiry, display_home }`. `linkpage` of the block points to
+  `/cards/credit-card-offers/visa-offers` → the full lists are probably on the visa/mastercard offer pages.
+- Images: `https://properties.dfcc.lk/dfccweb/uploads/<uuid>/<file>`.
+- TODO (Step 8): fetch the visa/mastercard offer pages, extract the RSC payload strings, JSON-parse the
+  `card-offers-block` children; count offers per page and confirm against the visible site.
 
 ---
 
