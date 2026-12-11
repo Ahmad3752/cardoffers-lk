@@ -3,6 +3,11 @@ import { parseCategory } from "../src/normalize/category";
 
 describe("parseCategory", () => {
   it.each([
+    ["Sincere Healthcare Group IVF packages", "health"],
+    ["Sky Suites Airport Lounge access", "travel"],
+    ["King Power Duty Free", "fashion"],
+    ["Six Star Foot Massage Center", "leisure"],
+    ["High tea platter at Sponge Pastry", "dining"],
     ["hotels", "hotels"],
     ["Dining", "dining"],
     ["Dining & Restaurants", "dining"],

@@ -9,7 +9,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 |---|---|---|---|
 | Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | partly verified |
 | HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
-| DFCC (`dfcc`) | `https://www.dfcc.lk/cards/dfcc-card-offers/today-promotions`, `/cards/credit-card-offers/visa-offers` … | Next.js page payload (not WordPress) | partly verified |
+| DFCC (`dfcc`) | `https://www.dfcc.lk/cards/credit-card-offers/visa-offers`, `.../mastercard-offers` | Next.js page payload (not WordPress) | adapter-done |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/special-offers/` → category pages → `/promotion/<slug>/` | HTML, detail pages | todo |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` | HTML | todo |
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
@@ -95,8 +95,16 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   linkpage: { en: "<slug>" }, show_offer_expiry, display_home }`. `linkpage` of the block points to
   `/cards/credit-card-offers/visa-offers` → the full lists are probably on the visa/mastercard offer pages.
 - Images: `https://properties.dfcc.lk/dfccweb/uploads/<uuid>/<file>`.
-- TODO (Step 8): fetch the visa/mastercard offer pages, extract the RSC payload strings, JSON-parse the
-  `card-offers-block` children; count offers per page and confirm against the visible site.
+- **Adapter done (11 Dec 2026), 153 offers** (117 Visa + 36 Mastercard). Each offer is a `card_offers_item` block in the
+  page payload: `content.{offer_name, discount.en, discription.en, short_description.en, cardType, category}` plus
+  `medias[0].uuid` (image = `properties.dfcc.lk/dfccweb/uploads/<uuid>`). Blocks appear twice in the payload: dedupe by `id`.
+  The two list pages carry everything, so the 800 KB detail pages are not fetched.
+- Dates: `start_date`/`expire_date` exist on only a few blocks (UTC, read in Colombo time). Otherwise the end date is only in
+  free text in `short_description` ("Valid till 20th December 2026", "Every Thursday from 5 March 2026 to 4 February 2027"),
+  read with `parseValidity`. A few say "21 Aug to 20 Jan" with no year: we take the next such date on or after today.
+- No category field: guessed from name + text (still ~27 "other"). Many Visa offers are **overseas** (Thailand, Singapore, Malaysia,
+  Taiwan) and some are perks (lounge access, tier upgrades), not discounts: those are offerType `other`.
+- `/cards/debit-card-offers` has no offers in its payload, so DFCC debit offers are not scraped. Run time: about 1.5 s.
 
 ---
 

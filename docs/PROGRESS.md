@@ -5,7 +5,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Bank | Status | Offers | Notes | Needs user? |
 |---|---|---|---|---|
 | HNB | done | 1282 | JSON API, adapter finished before this run | no |
-| DFCC | todo | | Next.js page payload, partly researched | no |
+| DFCC | done | 153 | RSC payload of the Visa + Mastercard pages; no debit offers found; ~27 offers fall in category other | no |
 | People's Bank | todo | | | |
 | NDB | todo | | | |
 | Seylan | todo | | | |
