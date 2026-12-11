@@ -11,7 +11,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Seylan | todo | | | |
 | Pan Asia | blocked | 0 | Sucuri JavaScript challenge (307 'You are being redirected') instead of the page | no |
 | Union Bank | blocked | 0 | Imperva/Incapsula JavaScript challenge, no offers in the response | no |
-| Cargills | todo | | | |
+| Cargills | needs-ai-extraction | 0 | Offers are poster images + T&C PDFs, no text in the HTML; samples in fixtures/cargills/samples | no (needs AI extraction, built later) |
 | NSB | done | 22 | WordPress posts + post pages; mostly expired debit offers; REST API 500 so not used | no |
 | HSBC | todo | | | |
 | Standard Chartered | todo | | | |

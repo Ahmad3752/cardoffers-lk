@@ -15,7 +15,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards?type[]=credit_card` | HTML, detail pages | todo |
 | Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | blocked (Sucuri JS challenge) |
 | Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | blocked (Incapsula JS challenge) |
-| Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | HTML | todo |
+| Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | Poster images + PDFs | needs-ai-extraction |
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
 | Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` → `/rewards-promotion/<cat>/<slug>` | HTML | 403 from cloud elsewhere |
 | BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers` → `/.../<cat>/<merchant>/product` | HTML | 403 from cloud elsewhere |
@@ -146,6 +146,17 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   (`/_Incapsula_Resource`) that sets cookies and needs JavaScript. No offers in the response.
 - Per our rules this is `blocked`: no running the challenge script, no faked browser. What would unlock it: the bank allowing our honest
   User-Agent (ask them), or a data feed from the bank. Until then both stay out of the app.
+
+## Cargills Bank: needs-ai-extraction (checked 11 Dec 2026)
+
+- `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/` (and `/products/mastercard-promotions/`,
+  `/christmas-offers-2026/`, `/promotions/`) are WordPress pages with anchors per category (Supermarkets, Dining, Clothing, Jewellery,
+  Entertainment, Online, Travel, Education, Instalment Plans, Lodging, Balance Transfer, Others).
+- The offers are **posters (JPG) with a "Terms and Conditions" PDF link underneath**; the pages hold no offer text at all
+  (about 100 upload files on the main page, no percentages in the HTML). Nothing to read without OCR or a vision model.
+- Samples saved in `scrapers/fixtures/cargills/samples/` (2 posters and 1 PDF). Plan: send each poster to Claude Haiku
+  ("merchant, discount, valid until, cards"), keyed by the image URL so unchanged posters are not read twice.
+- Unlock: the AI extraction step (not built yet).
 
 ---
 
