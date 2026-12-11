@@ -87,13 +87,15 @@ export interface BankAdapter {
 }
 ```
 
-- [ ] `lib/http.ts`: polite fetch (UA, concurrency 2/host, delay, retries, timeout 30s), saves raw to `.raw/`
-- [ ] `pipeline/run-all.ts`: CLI flags `--only <ids>`, `--from-fixtures` (use fixtures instead of network)
-- [ ] `pipeline/sanity.ts`: the gate from CLAUDE.md
-- [ ] `pipeline/save.ts`: upsert offers by id, update `lastSeen`, mark offers missing from a good run as removed
-- [ ] Print a summary table at the end: bank | status | found | new | updated | removed | ms
+- [x] `lib/http.ts`: polite fetch (UA, concurrency 2/host, delay, retries, timeout 30s), saves raw to `.raw/`
+- [x] `pipeline/run-all.ts`: CLI flags `--only <ids>`, `--from-fixtures` (use fixtures instead of network)
+- [x] `pipeline/sanity.ts`: the gate from CLAUDE.md
+- [x] `pipeline/save.ts`: upsert offers by id, update `lastSeen`, mark offers missing from a good run as removed
+- [x] Print a summary table at the end: bank | status | found | new | updated | removed | ms
 
 **Done when:** `npm run scrape -- --from-fixtures` runs end to end (with the first adapter from Step 5).
+
+> Done 11 Dec 2026 with **HNB** as the first adapter (its API needs no browser headers; Sampath does).
 
 ---
 
@@ -115,9 +117,9 @@ See `docs/SOURCES.md → Sampath`. The site loads offers from `/api/card-promoti
 
 ## Step 6 — Second adapter: HNB (JSON API)
 
-- [ ] Same process with `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000`
+- [x] Same process with `https://venus.hnb.lk/api/get_all_web_card_promos?page=1&limit=2000`
       (verify in DevTools from https://www.hnb.lk card promotions page; record params/headers/fields in SOURCES.md)
-- [ ] Fixture + adapter + test
+- [x] Fixture + adapter + test
 
 **Done when:** HNB + Sampath both scrape; summary shows both.
 
