@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDate, toIsoDateColombo } from "../src/normalize/dates";
+import { parseDate, parseValidity, toIsoDateColombo } from "../src/normalize/dates";
 
 describe("parseDate", () => {
   it.each([
@@ -33,5 +33,33 @@ describe("parseDate", () => {
 describe("toIsoDateColombo", () => {
   it("formats in Sri Lanka time", () => {
     expect(toIsoDateColombo(new Date("2026-12-11T19:00:00Z"))).toBe("2026-12-12");
+  });
+});
+
+describe("parseValidity", () => {
+  const today = "2026-12-11";
+  it.each([
+    ["Valid till 20th December 2026", undefined, "2026-12-20"],
+    ["Till 31st December 2026", undefined, "2026-12-31"],
+    ["25th December 2025 to 24th December 2026", "2025-12-25", "2026-12-24"],
+    ["1st January to 31st December 2026", "2026-01-01", "2026-12-31"],
+    ["Valid from 15 November to 20 December 2026", "2026-11-15", "2026-12-20"],
+    ["Every Thursday from 5th March 2026 to 4th February 2027", "2026-03-05", "2027-02-04"],
+    // no years at all: the offer is still listed, so it ends on or after today
+    ["Valid every Thursday from 21st Aug to 20th Jan", "2026-08-21", "2027-01-20"],
+    ["Valid till 20th December", undefined, "2026-12-20"],
+    ["Valid till 5th January", undefined, "2027-01-05"],
+  ])("%s", (text, from, until) => {
+    const r = parseValidity(text, today);
+    expect(r.validFrom).toBe(from);
+    expect(r.validUntil).toBe(until);
+  });
+
+  it("reads a lone start date as validFrom", () => {
+    expect(parseValidity("Valid from 1st December 2026", today)).toEqual({ validFrom: "2026-12-01" });
+  });
+
+  it.each([[""], [null], [undefined], ["all year round"]])("returns nothing for %s", (t) => {
+    expect(parseValidity(t, today)).toEqual({});
   });
 });

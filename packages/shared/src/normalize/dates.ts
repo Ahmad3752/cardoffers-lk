@@ -69,3 +69,69 @@ export function parseDate(input: string | number | null | undefined): string | u
 
   return undefined;
 }
+
+const MENTION = new RegExp(String.raw`\b(\d{1,2})${ORD}\s*(?:of\s+)?${MONTH_WORD}(?:,?\s*(\d{4}))?`, "gi");
+
+interface Mention {
+  d: number;
+  m: number;
+  y?: number;
+}
+
+/** First YYYY-MM-DD for day/month that is on or after `floor` (an ISO date). */
+function nextOccurrence(d: number, m: number, floor: string): string | undefined {
+  const fy = +floor.slice(0, 4);
+  for (const y of [fy, fy + 1]) {
+    const iso = ymd(y, m, d);
+    if (iso && iso >= floor) return iso;
+  }
+  return undefined;
+}
+
+/**
+ * Read a validity phrase banks write in free text and return its dates:
+ * - "Valid till 20th December 2026"            -> until only
+ * - "25th December 2025 to 24th December 2026" -> from + until
+ * - "Valid from 1 December 2026"               -> from only
+ * - "5 January to 31 December 2026"            -> the start year is taken from the end date
+ * - "21 Aug to 20 Jan" (no years at all)       -> the end is the next such date on or after `today`
+ *   (the offer is still on the bank's page, so it has not ended yet), the start the one before it
+ * Day-first dates only. `today` is an ISO date (Sri Lanka time).
+ */
+export function parseValidity(
+  text: string | null | undefined,
+  today: string,
+): { validFrom?: string; validUntil?: string } {
+  if (!text) return {};
+  const found: Mention[] = [];
+  for (const m of text.matchAll(MENTION)) {
+    const mo = month(m[2]!);
+    if (mo) found.push({ d: +m[1]!, m: mo, y: m[3] ? +m[3] : undefined });
+  }
+  if (found.length === 0) return {};
+
+  if (found.length === 1) {
+    const one = found[0]!;
+    const iso = one.y ? ymd(one.y, one.m, one.d) : nextOccurrence(one.d, one.m, today);
+    if (!iso) return {};
+    const startsOnly = /\b(from|starting|starts?|commencing)\b/i.test(text) && !/\b(till|until|upto|up to|ends?|expires?)\b/i.test(text);
+    return startsOnly ? { validFrom: iso } : { validUntil: iso };
+  }
+
+  const first = found[0]!;
+  const last = found[found.length - 1]!;
+  let until: string | undefined;
+  let from: string | undefined;
+  if (last.y) until = ymd(last.y, last.m, last.d);
+  else if (first.y) {
+    const f = ymd(first.y, first.m, first.d);
+    until = f ? nextOccurrence(last.d, last.m, f) : undefined;
+  } else until = nextOccurrence(last.d, last.m, today);
+  if (first.y) from = ymd(first.y, first.m, first.d);
+  else if (until) {
+    const uy = +until.slice(0, 4);
+    from = ymd(uy, first.m, first.d);
+    if (from && from > until) from = ymd(uy - 1, first.m, first.d);
+  }
+  return { validFrom: from, validUntil: until };
+}
