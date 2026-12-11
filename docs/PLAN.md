@@ -7,18 +7,18 @@ Tick the boxes as you go and commit at the end of every step.
 
 ## Step 0 — Git (do once)
 
-- [ ] `git init`, `git branch -M main`, remote `https://github.com/Ahmad3752/cardoffers-lk.git`
-- [ ] `.gitignore`: `node_modules`, `db/*.db`, `scrapers/.raw`, `.next`, `.env*`
-- [ ] First commit with `CLAUDE.md` and `docs/`, push
+- [x] `git init`, `git branch -M main`, remote `https://github.com/Ahmad3752/cardoffers-lk.git`
+- [x] `.gitignore`: `node_modules`, `db/*.db`, `scrapers/.raw`, `.next`, `.env*`
+- [x] First commit with `CLAUDE.md` and `docs/`, push
 
 ---
 
 ## Step 1 — Monorepo scaffold
 
-- [ ] Root `package.json` with npm workspaces: `packages/*`, `scrapers`, `db`, `app`
-- [ ] `tsconfig.base.json` (strict, ES2022, moduleResolution bundler), per-package tsconfigs
-- [ ] Vitest at the root; scripts: `test`, `typecheck`, `scrape`, `db:push`, `dev`
-- [ ] `.nvmrc` = 22
+- [x] Root `package.json` with npm workspaces: `packages/*`, `scrapers`, `db`, `app`
+- [x] `tsconfig.base.json` (strict, ES2022, moduleResolution bundler), per-package tsconfigs
+- [x] Vitest at the root; scripts: `test`, `typecheck`, `scrape`, `db:push`, `dev`
+- [x] `.nvmrc` = 22
 
 **Done when:** `npm install && npm run typecheck && npm test` all pass (with one dummy test).
 
