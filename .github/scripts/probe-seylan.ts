@@ -3,7 +3,7 @@ import { seylan } from "../../scrapers/src/adapters/seylan";
 import { PoliteHttp } from "../../scrapers/src/lib/http";
 
 const started = Date.now();
-const raw = (await seylan.fetchRaw({ http: new PoliteHttp(), log: (m) => console.log(`[seylan] ${m}`), sample: 4 })) as {
+const raw = (await seylan.fetchRaw({ http: new PoliteHttp(), log: (m) => console.log(`[seylan] ${m}`), sample: 40 })) as {
   name: string;
   detail: unknown;
 }[];
