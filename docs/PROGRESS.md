@@ -126,15 +126,17 @@ Everything runs on free plans and needs no laptop.
 |---|---|---|
 | Database | Turso, `aws-ap-south-1` (Mumbai) | `DATABASE_URL` + `DATABASE_AUTH_TOKEN` (local: `.ENV`, never committed) |
 | Site | Vercel project `cardoffers-lk`, https://cardoffers-lk-roan.vercel.app | Root directory `app`, install command `cd .. && npm ci` (the whole monorepo, so root dev tools like vitest are there for the type check), Node 22, functions in `bom1` (Mumbai, next to Turso) |
-| Daily scrape | GitHub Actions, `.github/workflows/scrape.yml` | 04:07 Sri Lanka time; "Run workflow" button for a manual run; same two values as repo secrets; keepalive job stops GitHub disabling the schedule after 60 quiet days |
+| Daily scrape | GitHub Actions, `.github/workflows/scrape.yml` | 04:07 Sri Lanka time; ~12 min; 10 banks (3 more from the laptop, below); "Run workflow" button for a manual run; same two values as repo secrets; keepalive job stops GitHub disabling the schedule after 60 quiet days |
 
 - Pages are `force-dynamic` and read Turso on each request, so a finished scrape is live at once. No redeploy.
 - A run fails (GitHub emails the owner) if any bank fails; the sanity gate keeps that bank's last good offers.
 - Pan Asia timed out waiting for "network idle" (its page never goes quiet). It now waits for the DOM and then
   for the inline `arr_offers` list.
 - **Banks that block GitHub's servers** (probe run, 13 Dec 2026):
-  - Seylan sends cloud IPs a ~2 KB JavaScript challenge (HTTP 202). The adapter tries plain requests first and
-    switches to Chrome when it sees it (escalation step 2). Works on GitHub.
+  - Seylan sends cloud IPs a ~2 KB JavaScript challenge (HTTP 202, empty title). The adapter tries plain requests
+    first; on the challenge it passes it once in Chrome (escalation step 2), then reads with Chrome's cookie and
+    User-Agent, passing it again when the cookie expires (3 times in a full run). Full run on GitHub: ~11 min,
+    343 offers (13 Dec 2026). Reading every page in Chrome instead would take ~60 min.
   - BOC, Nations Trust and Commercial Bank answer 403 at CloudFront to GitHub's IPs, for plain requests and
     Chrome alike, so a browser can't help. The GitHub run skips them (`--skip boc,ntb,commercial-bank`) and the
     laptop scrapes them: `scripts/laptop-scrape.ps1`, scheduled once with
@@ -145,3 +147,6 @@ Everything runs on free plans and needs no laptop.
   pages and clear the cache after each scrape.
 - Vercel Hobby is for non-commercial use. Adding ads or affiliate links means moving to Pro or another host.
 - To run a scrape from the laptop against Turso: load `.ENV` into the terminal first, or it writes to `db/local.db`.
+- The `DATABASE_AUTH_TOKEN` repo secret was pasted without its first "e". `.github/scripts/check-db-secrets.cjs`
+  repairs exactly that case (with a warning in the run) and tests the connection before scraping. Re-paste the
+  secret to clear the warning.
