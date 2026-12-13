@@ -13,11 +13,11 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
 | NDB (`ndb`) | `https://www.ndbbank.com/cards/card-offers` (+ `/offer-details/<id>`) | HTML, list + detail pages | adapter-done |
 | Seylan (`seylan`) | `https://www.seylan.lk/promotions/cards/<category>?type[]=credit_card` (+ offer pages) | HTML, list + detail pages | adapter-done |
-| Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML | blocked (Sucuri JS challenge) |
-| Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress) | blocked (Incapsula JS challenge) |
+| Pan Asia (`pan-asia`) | `https://www.pabcbank.com/card-offers/` | HTML, inline `arr_offers` array, via headless Chrome | adapter-done (escalation step 2) |
+| Union Bank (`union-bank`) | `https://www.unionb.com/credit-cards-offers/` (+ `/page/2/`) | HTML (WordPress `offer-category` pages + offer pages), via headless Chrome | adapter-done (escalation step 2) |
 | Cargills (`cargills`) | `https://www.cargillsbank.com/products/cargills-bank-cards-promotions/`, `/products/mastercard-promotions/` | Poster images + PDFs | needs-ai-extraction |
 | NSB (`nsb`) | `https://www.nsb.lk/category/card-offers/` (+ `/page/2/`, `/page/3/`) | HTML (WordPress posts) | adapter-done |
-| Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` | HTML | blocked (CloudFront 403) |
+| Commercial Bank (`commercial-bank`) | `https://www.combank.lk/rewards-promotions` (+ offer pages) | HTML, browser User-Agent | adapter-done (escalation step 1) |
 | BOC (`boc`) | `https://www.boc.lk/personal-banking/card-offers/<category>` (+ `?page=N` JSON) | HTML + site JSON | adapter-done |
 | NTB / Amex (`ntb`) | `https://www.nationstrust.com/promotions` (cards; detail pages `/promotions/<slug>`) | HTML | adapter-done (list only) |
 | HSBC (`hsbc`) | `https://www.hsbc.lk/credit-cards/offers/` (+ `/wine-and-dine`, `/local-holidays` …) | HTML | stuck (no offers page found) |
@@ -138,7 +138,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 - Mostly old posts: validity is free text ("Offer period : 1st to 31st December 2025") read with `parseValidity`; most are already
   expired, and a few have no dates at all. Almost all are **debit card** offers. Low value, kept for completeness.
 
-## Pan Asia and Union Bank: blocked (checked 11 Dec 2026)
+## Pan Asia and Union Bank: blocked on 11 Dec 2026, unblocked 13 Dec 2026 (see the sections below)
 
 - **Pan Asia** (`https://www.pabcbank.com/card-offers/`): answers `307 Temporary Redirect` with a Sucuri Cloudproxy page ("You are being
   redirected... Javascript is required") instead of the offers. It only lets browsers that run its JavaScript test through.
@@ -171,7 +171,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
   `/<category>/<shop>/product` link. No start dates.
 - Network and plan pages repeat shop offers; we keep the copy from the shop category. About 16 s per run.
 
-## Commercial Bank: blocked (checked 11 Dec 2026)
+## Commercial Bank: blocked on 11 Dec 2026, unblocked 13 Dec 2026 (see below)
 
 - `https://www.combank.lk/rewards-promotions` answers **403** from CloudFront ("ERROR: The request could not be satisfied. Request blocked").
   Our honest User-Agent is refused; per our rules the bank is `blocked` and we do not change the User-Agent or use a headless browser.
@@ -247,6 +247,50 @@ Tiers, lowest first: classic, gold, titanium, platinum, signature, world, infini
 An offer names who it is for in `appliesTo` (all-credit, all-debit, all-cards or specific) plus `eligibilityUncertain`. `offer_cards` links each live offer
 to the cards of its bank that get it; an offer that does not say stays linked to every card of its bank, and a "specific" offer that fits none of our
 cards is linked to every card of the right kind, so no offer is hidden wrongly.
+
+## Block escalation (owner decision, 13 Dec 2026)
+
+The owner changed the scraping rules (CLAUDE.md): when a bank blocks our own User-Agent we escalate one step
+at a time and use the lightest step that works. CAPTCHAs are never solved. Polite limits still apply.
+
+| Bank | Step used | What blocks the honest client | What works |
+|---|---|---|---|
+| Commercial Bank | 1, browser User-Agent | CloudFront 403 on our User-Agent | `BROWSER_HEADERS` in `lib/http.ts` |
+| Pan Asia | 2, real browser | Sucuri JavaScript challenge (307 page) | `lib/browser.ts` (headless installed Chrome) |
+| Union Bank | 2, real browser | Imperva/Incapsula JavaScript challenge (also on `/wp-json/`) | `lib/browser.ts` |
+
+## Commercial Bank: notes (13 Dec 2026)
+
+- List: `https://www.combank.lk/rewards-promotions`, one page with all 118 offers as `a.reward` cards: badge
+  ("Up to 30% Off" or "Best Offer"), category label, title (`h3`), validity (`.valid-date`). The category is the URL's
+  first segment: `/rewards-promotion/<category>/<slug>`.
+- Offer page: validity in `.news-banner-content .prominent`, terms as `.editor-content` list items, big picture.
+- **Rate limit:** CloudFront answers 403 after about 75 quick requests from one IP and lifts within minutes. The adapter
+  waits 2.5 s extra before each offer page and stops asking for offer pages after the first 403; those offers keep the
+  list card data (no terms). The fixture has 44 such offers on purpose.
+- Merchant: taken from the title ("... at X with ComBank", "with X using ComBank", "using the X App"); otherwise the title.
+- Sitemaps (`/sitemap-content.xml`) do not list offers.
+
+## Pan Asia: notes (13 Dec 2026)
+
+- `https://www.pabcbank.com/card-offers/` loaded in headless Chrome passes the Sucuri challenge.
+- The page has an inline `var arr_offers = [{ cat, img, text, date, backtext, offer_type: [...] }, ...]` with all 159
+  offers. We read it with a regex as data and never run the bank's script. `cat` ids are the filter buttons
+  (4 Hotel, 8 Healthcare, 9 Fashion, 10 Jewellery, 12 Restaurants, 13 Lifestyle, 14 Automobile, 15 Online, 16 Other,
+  17 Privilege Banking, 18 Supermarkets, 19 BizClass). `offer_type` is "Credit card" and/or "Debit card".
+- No per-offer pages: every offer's `sourceUrl` is the offers page. Merchant comes from the first sentence ("at X",
+  "with X", "from X"), else the picture's file name. Ids come from the picture's file name.
+
+## Union Bank: notes (13 Dec 2026)
+
+- Headless Chrome passes the Imperva challenge for pages. Calls to `/wp-json/` made from the page are challenged too,
+  so only HTML is used.
+- Category pages are linked from `/credit-cards-offers/`: `/offer-category/<slug>/` (paged with `a.next`). Cards are
+  `.single-offer`: name (`h3`), value (`.offer-val`), dates (`.offer-content p`), logo. The same offer can sit in
+  several categories; the adapter merges by URL.
+- Offer page `/offer/<slug>/`: key points in `.single-offer-description li` (value per card kind, which cards, cap,
+  dates), terms in `.termsnconditions li`.
+- `/debit-card-offers/` is an old static list of logos (2018 to 2020) with no dates, so it is not used.
 
 ---
 
