@@ -116,6 +116,9 @@ export class PoliteHttp {
         if (res.status === 401 || res.status === 403) throw new BlockedError(url, res.status);
         if (res.status === 429 || res.status >= 500) {
           lastError = new HttpError(url, res.status);
+          // Be polite: wait as long as the server asks (seconds), capped at a minute.
+          const retryAfter = Number(res.headers.get("retry-after"));
+          if (res.status === 429 && retryAfter > 0 && attempt < this.opts.retries) await sleep(Math.min(retryAfter, 60) * 1000);
           continue;
         }
         if (!res.ok) throw new HttpError(url, res.status);
