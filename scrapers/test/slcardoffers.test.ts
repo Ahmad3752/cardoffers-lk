@@ -1,39 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { cargillsVia, detailFromHtml, listFromHtml, sampathVia, VIA } from "../src/adapters/slcardoffers";
+import { cargillsVia, detailFromHtml, listFromHtml, VIA } from "../src/adapters/slcardoffers";
 import { loadFixture } from "../src/lib/raw";
 import { finalizeOffers } from "../src/pipeline/normalize";
 
 const now = new Date("2026-12-13T06:00:00Z");
-
-describe("sampath via slcardoffers.com (fixture)", async () => {
-  const raw = await loadFixture("sampath");
-  const { offers, rejected } = finalizeOffers(sampathVia.toOffers(raw, now), "2026-12-13");
-
-  it("maps every record and zod accepts all of them", () => {
-    expect(raw).toHaveLength(100);
-    expect(offers).toHaveLength(100);
-    expect(rejected).toEqual([]);
-  });
-
-  it("maps a dining offer and links to the bank's page, marked as read via the aggregator", () => {
-    const o = offers.find((x) => x.sourceId === "3668")!;
-    expect(o.id).toBe("sampath-3668");
-    expect(o.merchantName).toBe("Galle Face Hotel");
-    expect(o.category).toBe("dining");
-    expect(o.value).toBe(20);
-    expect(o.cardKinds).toEqual(["credit"]);
-    expect(o.cardNetworks).toEqual(expect.arrayContaining(["visa", "mastercard", "amex"]));
-    expect(o.validFrom).toBe("2026-11-01");
-    expect(o.validUntil).toBe("2026-12-30");
-    expect(o.sourceUrl).toBe("https://www.sampath.lk/sampath-cards/credit-card-offer?firstTab=dining");
-    expect(o.via).toBe(VIA);
-    expect(o.description).toContain("last checked there Nov 9, 2026");
-  });
-
-  it("every offer links to sampath.lk", () => {
-    for (const o of offers) expect(new URL(o.sourceUrl).hostname).toBe("www.sampath.lk");
-  });
-});
 
 describe("cargills via slcardoffers.com (fixture)", async () => {
   const raw = await loadFixture("cargills");
@@ -51,7 +21,10 @@ describe("cargills via slcardoffers.com (fixture)", async () => {
       [["credit"], 20],
       [["debit"], 15],
     ]);
-    for (const o of offers) expect(o.bankId).toBe("cargills");
+    for (const o of offers) {
+      expect(o.bankId).toBe("cargills");
+      expect(o.via).toBe(VIA);
+    }
   });
 });
 

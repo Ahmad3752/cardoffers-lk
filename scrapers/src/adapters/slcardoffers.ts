@@ -183,7 +183,5 @@ export function aggregatorAdapter(bankId: string, slug: string, bankSite: string
   };
 }
 
-/** Sampath's own API returns no offers to us (needs-user); read them here until it does. */
-export const sampathVia = aggregatorAdapter("sampath", "sampath", "sampath.lk");
 /** Cargills posts offers as images and PDFs; the aggregator has them as text. */
 export const cargillsVia = aggregatorAdapter("cargills", "cargills-bank", "cargillsbank.com");
