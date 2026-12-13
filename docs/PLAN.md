@@ -152,7 +152,7 @@ For each: check DevTools first for a JSON endpoint; only parse HTML if there is 
 ## Step 9 — Blocked banks
 
 Commercial Bank, BOC, NTB returned HTTP 403 to a cloud scraper elsewhere. Try from your own machine.
-If still blocked: mark `blocked`, do **not** try to evade. Note it in SOURCES.md.
+If still blocked: follow the escalation steps in CLAUDE.md (13 Dec 2026). Note the step used in SOURCES.md.
 
 ---
 

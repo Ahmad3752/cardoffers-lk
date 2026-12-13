@@ -3,7 +3,7 @@
 Goal: a working adapter for **every bank in `db/seed-banks.ts`** that can be scraped, plus the card
 picker, without stopping to ask questions. The user will handle what needs them at the end.
 
-Follow `CLAUDE.md` rules throughout (polite scraping, no bot-evasion, fixtures + tests, small commits).
+Follow `CLAUDE.md` rules throughout (polite scraping, the escalation steps for blocks, fixtures + tests, small commits).
 
 ## How to run
 
@@ -42,8 +42,8 @@ Follow `CLAUDE.md` rules throughout (polite scraping, no bot-evasion, fixtures +
      PROGRESS.md with what you tried and move to the next bank. Don't loop on one bank.**
 
 4. Rules for problems:
-   - **HTTP 403 / challenge page / CAPTCHA** → mark `blocked`, write what you saw, move on.
-      change user agents, add proxies, or use headless browsers to get past it.
+   - **HTTP 403 / challenge page** → follow the escalation steps in CLAUDE.md (browser User-Agent, then a real
+     browser). CAPTCHA → mark `blocked`, write what you saw, move on.
    - **Offers only in images or PDFs** → mark `needs-ai-extraction`, save 2 sample files in
      fixtures, move on. (We add Claude Haiku extraction later.)
    - **Needs a header/param you can't find** → mark `needs-user`, write exactly what the user

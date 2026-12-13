@@ -61,10 +61,15 @@ npm run dev              # web app on http://localhost:3000
 ## Scraping rules (important)
 
 - Polite: max 2 concurrent requests per host, 500ms+ between requests, retry with backoff (max 3).
-- Honest User-Agent: `cardoffers-lk/0.1 (+https://github.com/Ahmad3752/cardoffers-lk)`.
-- **No bot-evasion**: no CAPTCHA solving, no rotating proxies, no faking browsers to get past a 403.
-  If a bank blocks us, mark the bank `blocked` in the run report and move on.
-- Only public pages and public JSON endpoints the bank's own website uses.
+- Default User-Agent: `cardoffers-lk/0.1 (+https://github.com/Ahmad3752/cardoffers-lk)`.
+- If a bank blocks that (owner decision, 13 Dec 2026), escalate one step at a time and use the lightest
+  step that works, per bank, written down in `docs/SOURCES.md`:
+  1. a normal browser User-Agent and headers;
+  2. a real browser (Playwright, installed Chrome) to pass a JavaScript challenge;
+  3. a proxy, only if the bank blocks our IP (not set up yet).
+  Never solve CAPTCHAs. Keep the polite limits above at every step.
+- Only public pages. Other aggregators' public pages (e.g. slcardoffers.com) may be used as a fallback
+  source for a bank we cannot read directly; mark those offers with the aggregator as `source`.
 - One bank failing must never stop the others.
 
 ## Sanity gate (per bank, per run)
