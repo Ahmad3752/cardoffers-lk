@@ -2,6 +2,8 @@
 
 export interface CliOptions {
   only?: string[];
+  /** Banks to leave out, e.g. the ones whose firewall blocks the machine we run on. */
+  skip?: string[];
   fromFixtures: boolean;
 }
 
@@ -14,6 +16,10 @@ export function parseArgs(argv: string[]): CliOptions {
       const value = arg.includes("=") ? arg.slice("--only=".length) : argv[++i];
       if (!value) throw new Error("--only needs a bank id, e.g. --only hnb,sampath");
       opts.only = [...(opts.only ?? []), ...value.split(",").map((s) => s.trim()).filter(Boolean)];
+    } else if (arg === "--skip" || arg.startsWith("--skip=")) {
+      const value = arg.includes("=") ? arg.slice("--skip=".length) : argv[++i];
+      if (!value) throw new Error("--skip needs a bank id, e.g. --skip boc,ntb");
+      opts.skip = [...(opts.skip ?? []), ...value.split(",").map((s) => s.trim()).filter(Boolean)];
     } else throw new Error(`unknown argument: ${arg}`);
   }
   return opts;

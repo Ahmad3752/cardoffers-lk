@@ -66,7 +66,7 @@ export function offersFromHtml(html: string): PanAsiaRaw[] {
 async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
   // The page keeps loading trackers and never goes network-idle (60 s timeout on 13 Dec 2026),
   // so wait for the DOM and then for the inline offer list itself.
-  const [html] = await browserGetHtml([OFFERS_URL], { waitUntil: "domcontentloaded", waitForText: "arr_offers =" });
+  const [html] = await browserGetHtml([OFFERS_URL], { waitUntil: "domcontentloaded", waitFor: "arr_offers =" });
   let offers = offersFromHtml(html!);
   ctx.log(`${offers.length} offers in the page's offer list`);
   if (offers.length === 0) throw new Error("no arr_offers list found on the offers page");

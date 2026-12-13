@@ -13,11 +13,13 @@ export interface BrowserPageOptions {
   /** "networkidle" waits for trackers too; "domcontentloaded" is faster on busy sites. */
   waitUntil?: "networkidle" | "domcontentloaded" | "load";
   /**
-   * Keep reading the page (up to `timeoutMs`) until its HTML contains this text. Use with
-   * "domcontentloaded" on pages that never go network-idle: the bank's JavaScript challenge may
-   * reload the page first, so we poll instead of trusting the first load.
+   * Keep reading the page (up to `timeoutMs`) until its HTML contains this text, or passes this
+   * check. Use with "domcontentloaded" on pages that never go network-idle, or whose JavaScript
+   * challenge reloads the page first: we poll instead of trusting the first load.
    */
-  waitForText?: string;
+  waitFor?: string | ((html: string) => boolean);
+  /** Don't download images, media or fonts (we only read the HTML). Faster and lighter on the bank. */
+  skipAssets?: boolean;
 }
 
 export type GetHtml = (url: string) => Promise<string>;
@@ -27,20 +29,25 @@ const CHALLENGE = (html: string) =>
 
 /** Opens Chrome once and hands `fn` a polite, one-tab `getHtml`. Chrome is closed afterwards. */
 export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts: BrowserPageOptions = {}): Promise<T> {
-  const { settleMs = 2000, gapMs = 1500, timeoutMs = 60_000, waitUntil = "networkidle", waitForText } = opts;
+  const { settleMs = 2000, gapMs = 1500, timeoutMs = 60_000, waitUntil = "networkidle", waitFor, skipAssets = false } = opts;
   let browser: Browser | undefined;
   try {
     browser = await chromium.launch(
       process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, headless: true } : { channel: "chrome", headless: true },
     );
     const page = await browser.newPage();
+    if (skipAssets) {
+      await page.route("**/*", (route) =>
+        ["image", "media", "font"].includes(route.request().resourceType()) ? route.abort() : route.continue(),
+      );
+    }
     let first = true;
     const getHtml: GetHtml = async (url) => {
       if (!first) await page.waitForTimeout(gapMs);
       first = false;
       await page.goto(url, { waitUntil, timeout: timeoutMs });
       await page.waitForTimeout(settleMs);
-      const html = waitForText ? await pollForText(page, waitForText, timeoutMs) : await page.content();
+      const html = waitFor ? await pollUntil(page, waitFor, timeoutMs) : await page.content();
       if (CHALLENGE(html)) throw new Error(`blocked: challenge page still showing for ${url}`);
       return html;
     };
@@ -50,15 +57,16 @@ export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts:
   }
 }
 
-/** Reads the page every second until its HTML contains `text`; returns the last HTML read either way. */
-async function pollForText(page: Page, text: string, timeoutMs: number): Promise<string> {
+/** Reads the page every half second until `ready` holds; returns the last HTML read either way. */
+async function pollUntil(page: Page, ready: string | ((html: string) => boolean), timeoutMs: number): Promise<string> {
+  const check = typeof ready === "string" ? (html: string) => html.includes(ready) : ready;
   const deadline = Date.now() + timeoutMs;
   let html = "";
   for (;;) {
     // content() throws while a challenge reload is navigating; just try again.
     html = await page.content().catch(() => html);
-    if (html.includes(text) || Date.now() > deadline) return html;
-    await page.waitForTimeout(1000);
+    if (check(html) || Date.now() > deadline) return html;
+    await page.waitForTimeout(500);
   }
 }
 

@@ -13,6 +13,7 @@ import {
 } from "@cardoffers/shared";
 import * as cheerio from "cheerio";
 import { z } from "zod";
+import { withBrowser } from "../lib/browser";
 import { mapPool } from "../lib/pool";
 import type { BankAdapter, FetchCtx, OfferDraft } from "./types";
 
@@ -131,18 +132,46 @@ function lastPage(html: string): number {
   return Math.min(MAX_PAGES, Math.max(1, ...pages));
 }
 
+type GetText = (url: string) => Promise<string>;
+
+/**
+ * Plain requests first (they work from a home connection). From cloud servers such as GitHub's,
+ * Seylan's firewall answers with a JavaScript challenge page (HTTP 202, no offers), so then the
+ * same crawl runs in a real Chrome (step 2 of the block escalation in CLAUDE.md).
+ */
 async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
-  const slugs = categorySlugs(await ctx.http.getText(INDEX_URL));
+  const index = await ctx.http.getText(INDEX_URL);
+  if (categorySlugs(index).length > 0) {
+    return crawl(ctx, (url) => (url === INDEX_URL ? Promise.resolve(index) : ctx.http.getText(url)), 2);
+  }
+  ctx.log("plain requests get a challenge page; reading the site in Chrome");
+  return withBrowser((getHtml) => crawl(ctx, getHtml, 1), {
+    waitUntil: "domcontentloaded",
+    waitFor: isRealPage,
+    skipAssets: true,
+    settleMs: 300,
+    gapMs: 700,
+  });
+}
+
+/** The challenge page is ~2 KB (seen 13 Dec 2026); every real page is well over 20 KB. */
+export function isRealPage(html: string): boolean {
+  return html.length > 5000;
+}
+
+async function crawl(ctx: FetchCtx, get: GetText, detailConcurrency: number): Promise<SeylanRaw[]> {
+  const slugs = categorySlugs(await get(INDEX_URL));
   ctx.log(`categories: ${slugs.join(", ")}`);
+  if (slugs.length === 0) throw new Error("no promotion categories on the index page");
   const byUrl = new Map<string, SeylanRaw>();
   for (const slug of slugs) {
     for (const type of TYPES) {
       const first = `${BASE}/promotions/cards/${slug}?type%5B0%5D=${type}`;
-      const html = await ctx.http.getText(first);
+      const html = await get(first);
       const pages = lastPage(html);
       let found = 0;
       for (let page = 1; page <= pages; page++) {
-        const body = page === 1 ? html : await ctx.http.getText(`${first}&page=${page}`);
+        const body = page === 1 ? html : await get(`${first}&page=${page}`);
         for (const card of cardsFromHtml(body, slug, type)) {
           found++;
           // The same offer can sit in several categories and in both card types: keep one record, remember both types.
@@ -157,11 +186,11 @@ async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
   }
   const all = [...byUrl.values()];
   const picked = ctx.sample ? all.slice(0, ctx.sample) : all;
-  // The list has only a cut-off summary and no real dates: read each offer's own page (two at a time).
+  // The list has only a cut-off summary and no real dates: read each offer's own page.
   ctx.log(`reading ${picked.length} offer pages`);
-  return mapPool(picked, 2, async (card) => {
+  return mapPool(picked, detailConcurrency, async (card) => {
     try {
-      return { ...card, detail: detailFromHtml(await ctx.http.getText(card.url)) };
+      return { ...card, detail: detailFromHtml(await get(card.url)) };
     } catch (e) {
       ctx.log(`detail failed (${card.url}): ${(e as Error).message}`); // keep the card
       return { ...card, detail: null };

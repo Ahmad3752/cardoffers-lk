@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarDates, cardsFromHtml, categorySlugs, detailFromHtml, seylan } from "../src/adapters/seylan";
+import { calendarDates, cardsFromHtml, categorySlugs, detailFromHtml, isRealPage, seylan } from "../src/adapters/seylan";
 import { loadFixture } from "../src/lib/raw";
 import { finalizeOffers } from "../src/pipeline/normalize";
 
@@ -94,5 +94,14 @@ describe("html helpers", () => {
   it("categorySlugs lists category pages once", () => {
     const html = `<a href="https://www.seylan.lk/promotions/cards/dining">a</a><a href="https://www.seylan.lk/promotions/cards/dining?type[]=credit_card">b</a><a href="https://www.seylan.lk/promotions/cards/style">c</a>`;
     expect(categorySlugs(html)).toEqual(["dining", "style"]);
+  });
+});
+
+describe("seylan challenge detection", () => {
+  it("treats the ~2 KB firewall challenge page as not real, and full pages as real", () => {
+    const challenge = `<html><head><script src="https://x.token.awswaf.com/challenge.js"></script></head><body>${" ".repeat(1500)}</body></html>`;
+    expect(isRealPage(challenge)).toBe(false);
+    expect(isRealPage("")).toBe(false);
+    expect(isRealPage(`<html><title>Promotion Category | Banks in Sri Lanka</title>${"<div>offer</div>".repeat(2000)}</html>`)).toBe(true);
   });
 });

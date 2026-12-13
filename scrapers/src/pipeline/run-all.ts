@@ -62,9 +62,12 @@ async function runBank(adapter: BankAdapter, opts: CliOptions, http: PoliteHttp)
 
 export async function main(argv: string[]): Promise<number> {
   const opts = parseArgs(argv);
-  const adapters = opts.only ? ADAPTERS.filter((a) => opts.only!.includes(a.bankId)) : ADAPTERS;
-  const unknown = (opts.only ?? []).filter((id) => !ADAPTERS.some((a) => a.bankId === id));
+  const adapters = (opts.only ? ADAPTERS.filter((a) => opts.only!.includes(a.bankId)) : ADAPTERS).filter(
+    (a) => !opts.skip?.includes(a.bankId),
+  );
+  const unknown = [...(opts.only ?? []), ...(opts.skip ?? [])].filter((id) => !ADAPTERS.some((a) => a.bankId === id));
   if (unknown.length) console.warn(`no adapter for: ${unknown.join(", ")}`);
+  if (opts.skip?.length) console.log(`skipping: ${opts.skip.join(", ")}`);
   if (adapters.length === 0) {
     console.log("nothing to scrape");
     return 1;

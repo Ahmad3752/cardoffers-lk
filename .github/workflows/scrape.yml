@@ -45,11 +45,14 @@ jobs:
           DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
         run: node .github/scripts/check-db-secrets.cjs
 
-      # Pan Asia and Union Bank load in the Google Chrome that GitHub's Ubuntu runners include.
-      # The step fails if any bank fails (GitHub emails you); the other banks' offers are still saved.
+      # Pan Asia, Union Bank and Seylan load in the Google Chrome that GitHub's Ubuntu runners include.
+      # BOC, Nations Trust and Commercial Bank block GitHub's servers at their CDN (403 for plain
+      # requests and Chrome alike, 13 Dec 2026), so they are skipped here and scraped from the
+      # owner's laptop instead (scripts/laptop-scrape.ps1). Their last good offers stay on the site.
+      # The step fails if any other bank fails (GitHub emails you); the rest are still saved.
       # DATABASE_URL / DATABASE_AUTH_TOKEN come from the check step (via $GITHUB_ENV).
-      - name: Scrape all banks into Turso
-        run: npm run scrape
+      - name: Scrape banks into Turso
+        run: npm run scrape -- --skip boc,ntb,commercial-bank
 
   # GitHub turns off scheduled workflows in public repos after 60 days without activity.
   # This keeps the schedule alive through the API (no dummy commits).

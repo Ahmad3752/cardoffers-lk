@@ -12,6 +12,12 @@ describe("parseArgs", () => {
     expect(parseArgs(["--only", "hnb", "--only", "dfcc"]).only).toEqual(["hnb", "dfcc"]);
   });
 
+  it("reads --skip in both forms and comma lists", () => {
+    expect(parseArgs(["--skip", "boc,ntb"]).skip).toEqual(["boc", "ntb"]);
+    expect(parseArgs(["--skip=commercial-bank"]).skip).toEqual(["commercial-bank"]);
+    expect(() => parseArgs(["--skip"])).toThrow();
+  });
+
   it("reads --from-fixtures", () => {
     expect(parseArgs(["--from-fixtures", "--only", "hnb"])).toEqual({ fromFixtures: true, only: ["hnb"] });
   });
