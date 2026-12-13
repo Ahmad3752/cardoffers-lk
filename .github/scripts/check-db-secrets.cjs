@@ -19,6 +19,16 @@ function clean(name) {
     value = value.slice(name.length + 1).trim();
     fixed.push(`"${name}=" pasted in front`);
   }
+  // Every JWT starts with "eyJ" (base64 of '{"'). A token pasted without its first "e" is
+  // repaired only if the restored header is valid JSON; the connection test below confirms it.
+  if (name === "DATABASE_AUTH_TOKEN" && value.startsWith("yJ") && value.split(".").length === 3) {
+    try {
+      JSON.parse(Buffer.from(`e${value.split(".")[0]}`, "base64url").toString("utf8"));
+      value = `e${value}`;
+      fixed.push('its first character "e" was missing');
+      console.log(`::warning::DATABASE_AUTH_TOKEN was pasted without its first character "e"; repaired for this run. Paste it again in Settings > Secrets and variables > Actions to remove this warning.`);
+    } catch {}
+  }
   return { value, fixed };
 }
 
