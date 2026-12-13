@@ -89,12 +89,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
                 placeholder="e.g. Keells or Pizza Hut"
                 autoComplete="off"
                 enterKeyHint="search"
-                className="h-12 w-full rounded-xl border-2 border-ink bg-white pr-3 pl-11 text-base placeholder:text-ink-soft/70 sm:text-lg"
+                className="h-12 w-full rounded-xl border border-line bg-card pr-3 pl-11 text-base transition-colors duration-150 placeholder:text-ink-soft/80 hover:border-ink-soft focus:border-accent sm:text-lg"
               />
             </div>
             <button
               type="submit"
-              className="h-12 shrink-0 rounded-xl bg-ink px-5 font-bold text-paper transition-colors duration-150 hover:bg-ink/90"
+              className="h-12 shrink-0 rounded-xl bg-accent px-5 font-bold text-white transition-colors duration-150 hover:bg-accent-hover"
             >
               Search
             </button>
@@ -107,7 +107,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
                 <CardIcon className="h-4 w-4 text-ink-soft" />
                 Filter by bank, card or date
                 {filterCount > 0 && (
-                  <span className="rounded-full bg-ink px-2 text-xs leading-5 text-paper">{filterCount}</span>
+                  <span className="rounded-full bg-accent px-2 text-xs leading-5 text-white">{filterCount}</span>
                 )}
               </span>
               <ChevronDownIcon className="h-4 w-4 text-ink-soft transition-transform duration-200 group-open:rotate-180" />
@@ -160,12 +160,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
               </div>
               <div className="flex items-end gap-2">
                 <label className="flex h-11 flex-1 items-center gap-2.5 rounded-lg border border-line bg-white px-3">
-                  <input type="checkbox" name="today" value="1" defaultChecked={f.today} className="h-4 w-4 accent-leaf" />
+                  <input type="checkbox" name="today" value="1" defaultChecked={f.today} className="h-4 w-4 accent-accent" />
                   Valid today only
                 </label>
                 <button
                   type="submit"
-                  className="h-11 shrink-0 rounded-lg bg-leaf px-4 font-bold text-white transition-colors duration-150 hover:bg-leaf/90"
+                  className="h-11 shrink-0 rounded-lg bg-accent px-4 font-bold text-white transition-colors duration-150 hover:bg-accent-hover"
                 >
                   Apply
                 </button>
@@ -182,14 +182,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
               <Link
                 key={a.label}
                 href={a.href}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-ink px-3 text-paper no-underline transition-colors duration-150 hover:bg-ink/85"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-accent-wash px-3 font-bold text-accent no-underline transition-colors duration-150 hover:bg-accent/15"
               >
                 {a.label}
                 <XIcon className="h-3.5 w-3.5" />
                 <span className="sr-only">(remove this filter)</span>
               </Link>
             ))}
-            <Link href={hrefWith({}, { category: f.category })} className="min-h-9 px-1 leading-9 underline underline-offset-4">
+            <Link href={hrefWith({}, { category: f.category })} className="min-h-9 px-1 leading-9 text-accent underline-offset-4 hover:underline">
               Clear all
             </Link>
           </div>
@@ -221,7 +221,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
             <Link
               href={`${hrefWith(f, {})}${hrefWith(f, {}).includes("?") ? "&" : "?"}show=${shown + PAGE}`}
               scroll={false}
-              className="mt-6 flex min-h-12 items-center justify-center rounded-xl border-2 border-ink font-bold no-underline transition-colors duration-150 hover:bg-ink hover:text-paper"
+              className="mt-6 flex min-h-12 items-center justify-center rounded-xl border border-line bg-card font-bold text-ink no-underline transition-colors duration-150 hover:border-ink-soft hover:bg-paper"
             >
               Show {Math.min(PAGE, groups.length - visible.length)} more places
             </Link>
@@ -234,7 +234,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
             Try the shop&apos;s shorter name, or remove a filter.
           </p>
           <Link
-            className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-ink px-5 font-bold text-paper no-underline hover:bg-ink/90"
+            className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-accent px-5 font-bold text-white no-underline transition-colors duration-150 hover:bg-accent-hover"
             href={hrefWith({ q: f.q }, { category: "all" })}
           >
             Search all categories and banks
@@ -251,11 +251,11 @@ function CategoryChip({ href, active, label, count }: { href: string; active: bo
       href={href}
       aria-current={active ? "page" : undefined}
       className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm whitespace-nowrap no-underline transition-colors duration-150 ${
-        active ? "border-ink bg-ink font-bold text-paper" : "border-line bg-card text-ink hover:border-ink"
+        active ? "border-accent-wash bg-accent-wash font-bold text-accent" : "border-line bg-card text-ink hover:border-ink-soft"
       }`}
     >
       {label}
-      <span className={`tabular-nums ${active ? "text-paper/75" : "text-ink-soft"}`}>{count.toLocaleString("en-LK")}</span>
+      <span className={`tabular-nums ${active ? "text-accent/80" : "text-ink-soft"}`}>{count.toLocaleString("en-LK")}</span>
     </Link>
   );
 }

@@ -57,7 +57,7 @@ export default async function BankPage({
           ? `Last checked ${CHECKED.format(new Date(lastRun.replace(" ", "T") + "Z"))} (Sri Lanka time).`
           : "Not checked yet."}{" "}
         <a
-          className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-ink"
+          className="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline"
           href={bank.offersUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -74,7 +74,7 @@ export default async function BankPage({
               <Link
                 href={`/banks/${bank.id}?show=${shown + PAGE}`}
                 scroll={false}
-                className="mt-6 flex min-h-12 items-center justify-center rounded-xl border-2 border-ink font-bold no-underline transition-colors duration-150 hover:bg-ink hover:text-paper"
+                className="mt-6 flex min-h-12 items-center justify-center rounded-xl border border-line bg-card font-bold text-ink no-underline transition-colors duration-150 hover:border-ink-soft hover:bg-paper"
               >
                 Show {Math.min(PAGE, groups.length - shown)} more places
               </Link>

@@ -22,7 +22,7 @@ export function MerchantLogo({ src, name }: { src: string | null; name: string }
   }, []);
   if (!src || broken) {
     return (
-      <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-leaf-wash text-sm font-bold text-leaf">
+      <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-rose-wash text-sm font-bold text-rose">
         {initials(name)}
       </span>
     );

@@ -63,7 +63,7 @@ export function DealLine({
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href={`/offers/${deal.id}`}
-            className="inline-flex min-h-10 items-center rounded-lg border border-line px-3.5 text-sm font-bold text-ink no-underline transition-colors duration-150 hover:border-ink hover:bg-paper"
+            className="inline-flex min-h-10 items-center rounded-lg border border-line px-3.5 text-sm font-bold text-ink no-underline transition-colors duration-150 hover:border-ink-soft hover:bg-paper"
           >
             Details
           </Link>
@@ -71,7 +71,7 @@ export function DealLine({
             href={deal.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm text-accent underline-offset-4 transition-colors duration-150 hover:underline"
           >
             View at {bankName}
             <ExternalIcon className="h-3.5 w-3.5" />

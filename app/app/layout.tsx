@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Search a shop, restaurant or hotel and see which Sri Lankan bank cards get a discount there, with caps, days and expiry dates.",
 };
 
-export const viewport: Viewport = { themeColor: "#12302b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f3f3f4", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,14 +32,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to offers
         </a>
-        <header className="border-b border-mist bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75 sticky top-0 z-40">
+        <header className="border-b border-mist bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/80 sticky top-0 z-40">
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4">
             <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-ink no-underline">
-              cardoffers<span className="text-thambili-deep">.lk</span>
+              cardoffers<span className="text-accent">.lk</span>
             </Link>
             <p className="hidden text-sm text-ink-soft sm:block">Every bank card offer in Sri Lanka, in one place</p>
           </div>
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p className="max-w-prose">
               Not affiliated with any bank. Offers are copied from each bank&apos;s public website and can change at any
               time; the bank&apos;s own page is the final word. Banks can ask for content to be corrected or removed on{" "}
-              <a className="underline underline-offset-2 hover:text-ink" href="https://github.com/Ahmad3752/cardoffers-lk/issues">
+              <a className="text-accent underline-offset-2 hover:underline" href="https://github.com/Ahmad3752/cardoffers-lk/issues">
                 GitHub
               </a>
               .

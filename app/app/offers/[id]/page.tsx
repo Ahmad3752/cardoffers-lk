@@ -46,7 +46,7 @@ export default async function OfferPage({ params }: { params: Params }) {
 
       <article className="mt-3 rounded-2xl border border-mist bg-card p-5 sm:p-7">
         <p className="text-sm text-ink-soft">
-          <Link href={`/banks/${offer.bankId}`} className="font-bold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
+          <Link href={`/banks/${offer.bankId}`} className="font-bold text-accent underline-offset-4 hover:underline">
             {bank?.name ?? offer.bankId}
           </Link>
           {", "}
@@ -108,12 +108,12 @@ export default async function OfferPage({ params }: { params: Params }) {
       </article>
 
       {/* Stays in reach on phones: the one thing to do next is check the bank's page. */}
-      <div className="sticky bottom-0 z-30 -mx-4 mt-6 border-t border-mist bg-paper/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+      <div className="sticky bottom-0 z-30 -mx-4 mt-6 border-t border-mist bg-card/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <a
           href={offer.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 font-bold text-paper no-underline transition-colors duration-150 hover:bg-ink/90 sm:inline-flex sm:w-auto"
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 font-bold text-white no-underline transition-colors duration-150 hover:bg-accent-hover sm:inline-flex sm:w-auto"
         >
           View at {bank?.shortName ?? "the bank"}
           <ExternalIcon className="h-4 w-4" />
@@ -123,7 +123,7 @@ export default async function OfferPage({ params }: { params: Params }) {
       </div>
 
       <p className="mt-8 text-sm">
-        <Link className="underline underline-offset-4" href={`/banks/${offer.bankId}`}>
+        <Link className="text-accent underline-offset-4 hover:underline" href={`/banks/${offer.bankId}`}>
           More {bank?.shortName ?? ""} offers
         </Link>
       </p>
