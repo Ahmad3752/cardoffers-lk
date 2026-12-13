@@ -18,7 +18,7 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | Commercial Bank | done | 118 | 13 Dec: browser User-Agent; list + offer pages, slowed to stay under CloudFront's rate limit (~6 min run) | no |
 | BOC | done | 68 | category pages + the site's own ?page=N JSON (6 per page); ~16 s run | no |
 | Nations Trust | done | 284 | list page only: detail pages answer 403 after ~100 requests, so no card types/caps yet (TODO slow enrich) | no |
-| Sampath | done (via aggregator) | 103 | 13 Dec: read from slcardoffers.com until Sampath's own API works for us; data last checked there Nov 9 | optional (cURL) |
+| Sampath | done | 157 | 13 Dec: own API; needs headers `locale: en` + `platform: web` (found by watching the page in Chrome); 183 records, 157 after merging copies | no |
 
 
 Card picker: done (My card dropdown after Bank; `data/cards.json`; `offer_cards` filled after every scrape).
@@ -92,7 +92,7 @@ headless browser, and other aggregators as a fallback source. CAPTCHAs are still
 | Pan Asia | done | 156 | headless Chrome, inline offer array |
 | DFCC | done | 145 | Next.js page data |
 | Commercial Bank | done | 118 | HTML, browser User-Agent |
-| Sampath | via slcardoffers.com | 103 | aggregator pages (JSON-LD) |
+| Sampath | done | 153 | JSON API (own), 2 extra headers |
 | BOC | done | 68 | HTML + the site's own JSON |
 | Union Bank | done | 63 | headless Chrome, HTML |
 | Cargills | via slcardoffers.com | 38 | aggregator pages (JSON-LD) |
@@ -100,7 +100,7 @@ headless browser, and other aggregators as a fallback source. CAPTCHAs are still
 | HSBC | stuck | 0 | no offers URL found |
 | Standard Chartered | stuck | 0 | no offers pages (offers appear under DFCC) |
 
-**13 banks, 3270 live offers** (live = not removed, end date empty or on/after 2026-12-13). 141 of them were read via
+**13 banks, 3320 live offers** (after Sampath moved to its own API) (live = not removed, end date empty or on/after 2026-12-13). 38 of them (Cargills) are read via
 slcardoffers.com and say so on the offer page.
 
 - By category: fashion 949, dining 399, hotels 343, other 335, leisure 294, home 203, online 193, travel 162,
@@ -110,9 +110,8 @@ slcardoffers.com and say so on the offer page.
 - Card links: 17053 across 3391 offers; 55 cards in `data/cards.json`.
 
 Caveats:
-- Sampath and Cargills data comes from another aggregator and was last checked there on 9 Nov 2026 (8 Cargills
-  offers on 31 Aug). End dates are still in the future, but details may have changed. Sampath's own API is still
-  the better source; the cURL from DevTools (SOURCES.md) would let us read it directly.
+- Cargills data comes from another aggregator and was last checked there on 9 Nov 2026 (8 offers on 31 Aug). End
+  dates are still in the future, but details may have changed. Sampath now comes from its own API (no cURL needed).
 - slcardoffers.com answers HTTP 429 to quick runs: the adapter waits 1.5 s per page and honours Retry-After.
 - Commercial Bank's CloudFront blocks one IP after ~75 quick requests; the adapter waits 2.5 s per offer page.
 - Pan Asia and Union need Google Chrome installed where the scraper runs (GitHub's Ubuntu runners have it).

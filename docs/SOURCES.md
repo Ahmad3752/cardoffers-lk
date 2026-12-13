@@ -7,7 +7,7 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 
 | Bank (id) | Offers page / endpoint | Type | Status |
 |---|---|---|---|
-| Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` (page: `/sampath-cards/credit-card-offer`) | JSON API | needs-user (empty data without a browser header/param) |
+| Sampath (`sampath`) | `https://www.sampath.lk/api/card-promotions` with headers `locale: en`, `platform: web` (no params = all offers) | JSON API | adapter-done (13 Dec 2026) |
 | HNB (`hnb`) | `https://venus.hnb.lk/api/get_all_web_card_promos` (+ `get_web_card_promo?id=`, categories) | JSON API | adapter-done |
 | DFCC (`dfcc`) | `https://www.dfcc.lk/cards/credit-card-offers/visa-offers`, `.../mastercard-offers` | Next.js page payload (not WordPress) | adapter-done |
 | People's Bank (`peoples-bank`) | `https://www.peoplesbank.lk/promotion-category/<slug>/` (credit + debit on one page) | HTML (WordPress, REST API closed) | adapter-done |
@@ -291,6 +291,24 @@ at a time and use the lightest step that works. CAPTCHAs are never solved. Polit
 - Offer page `/offer/<slug>/`: key points in `.single-offer-description li` (value per card kind, which cards, cap,
   dates), terms in `.termsnconditions li`.
 - `/debit-card-offers/` is an old static list of logos (2018 to 2020) with no dates, so it is not used.
+
+## Sampath: solved (13 Dec 2026)
+
+- The API answers `{"data":[],"total":N}` to plain requests. Watching the page's own calls in Chrome showed the
+  front end sends two extra headers: **`locale: en`** and **`platform: web`**. With them, our normal request (honest
+  User-Agent, no cookies, no token) gets the data.
+- `GET /api/card-promotions` with no query returns every live offer in one response (183 records, ~2.3 MB).
+  `?category=<tab>&page_number=N&size=8` is the paged version the page uses.
+- Fields: `id`, `company_name`, `category` (tab: hotels, dining, online, fashion, super_markets,
+  health_and_insurance, Electronics_and_Furniture, travel_and_leisure, Other, VISA_Offers, Mastercard_Offers,
+  Premium_Offers, wepay), `short_discount`, `description`, `promotion_details`, `terms_and_conditions` (HTML),
+  `display_on` / `expire_on` (epoch ms, text), `city`, `image_url`, `cards_new` (labelled facts: Partner, Location,
+  Promotion Period, Eligible Card Categories, ...).
+- The same offer is posted once per tab (one plan 13 times). The adapter keeps one per name + description + end date,
+  the lowest id; an offer on more than two tabs gets no tab category.
+- Headless Chrome is rejected by Sampath's firewall ("Request Rejected") unless it uses a normal User-Agent; the
+  adapter does not need a browser at all.
+- The slcardoffers.com fallback is no longer used for Sampath (it had 103 offers, last checked 9 Nov 2026).
 
 ---
 
