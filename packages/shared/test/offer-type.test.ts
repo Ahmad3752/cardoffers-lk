@@ -4,6 +4,7 @@ import { parseOfferType } from "../src/normalize/offer-type";
 describe("parseOfferType", () => {
   it.each([
     ["20% Discount on total bill", { offerType: "percent", value: 20 }],
+    ["24 Months 0% interest Extended Settlement Plan for Any One transaction", { offerType: "installment", value: 24 }],
     ["Rs. 5,000 off on bills above Rs. 25,000", { offerType: "fixed", value: 5000 }],
     ["LKR 1000 discount on your first order", { offerType: "fixed", value: 1000 }],
     ["Buy 1 Get 1 free on pizzas", { offerType: "bogo" }],

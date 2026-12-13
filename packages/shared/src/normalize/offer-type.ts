@@ -19,9 +19,10 @@ export function parseOfferType(text: string | null | undefined): ParsedOfferType
     return { offerType: "percent", value: Number(discount[1]) };
   }
 
-  const months = /\b(\d{1,2})\s*(?:-\s*)?months?\b[^.\n]{0,40}?\b(installment|instalment|easy payment|epp)/.exec(t)
+  const months = /\b(\d{1,2})\s*(?:-\s*)?months?\b[^.\n]{0,40}?\b(installment|instalment|easy payment|epp|0% interest|settlement plan)/.exec(t)
     ?? /\b(?:0%|zero\s*%?|interest[- ]free)[^.\n]{0,40}?\b(\d{1,2})\s*months?\b/.exec(t);
-  if (months || /\b(installment|instalment|easy payment plans?)\b/.test(t)) {
+  // Sampath calls it a "0% Interest Extended Settlement Plan".
+  if (months || /\b(installment|instalment|easy payment plans?|settlement plans?)\b/.test(t)) {
     const n = months?.[1] ? Number(months[1]) : undefined;
     return n ? { offerType: "installment", value: n } : { offerType: "installment" };
   }
