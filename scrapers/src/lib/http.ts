@@ -1,5 +1,16 @@
 export const USER_AGENT = "cardoffers-lk/0.1 (+https://github.com/Ahmad3752/cardoffers-lk)";
 
+/**
+ * Step 1 of the block escalation in CLAUDE.md: a normal Chrome User-Agent, for banks whose
+ * firewall rejects our own. Pass as `headers` to one bank's requests only.
+ */
+export const BROWSER_HEADERS: Record<string, string> = {
+  "user-agent":
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "accept-language": "en-US,en;q=0.9",
+};
+
 export interface HttpOptions {
   /** Max requests in flight per host. */
   concurrency?: number;
