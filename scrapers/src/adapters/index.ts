@@ -8,8 +8,9 @@ import { ntb } from "./ntb";
 import { panAsia } from "./pan-asia";
 import { peoplesBank } from "./peoples-bank";
 import { seylan } from "./seylan";
+import { cargillsVia, sampathVia } from "./slcardoffers";
 import { unionBank } from "./union-bank";
 import type { BankAdapter } from "./types";
 
 /** Every adapter that `npm run scrape` runs. Add new banks here. */
-export const ADAPTERS: BankAdapter[] = [hnb, dfcc, peoplesBank, ndb, seylan, nsb, boc, ntb, commercialBank, panAsia, unionBank];
+export const ADAPTERS: BankAdapter[] = [hnb, dfcc, peoplesBank, ndb, seylan, nsb, boc, ntb, commercialBank, panAsia, unionBank, sampathVia, cargillsVia];
