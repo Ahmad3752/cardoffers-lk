@@ -42,6 +42,12 @@ async function main() {
   if (/\s/.test(url.value)) fail(`DATABASE_URL has a space or line break inside it (fix it in ${settings})`);
   if (/\s/.test(token.value)) fail(`DATABASE_AUTH_TOKEN has a space or line break inside it (fix it in ${settings})`);
   if (!/^eyJ[\w-]*\.[\w-]+\.[\w-]+$/.test(token.value)) {
+    // Structure only (segment lengths and the JWT header, which is public), never the signature.
+    const parts = token.value.split(".");
+    let header = "unreadable";
+    try { header = Buffer.from(parts[0], "base64url").toString("utf8"); } catch {}
+    const bad = [...new Set(token.value.replace(/[\w.-]/g, ""))].map((c) => JSON.stringify(c)).join(" ");
+    console.log(`token shape: ${parts.length} parts, lengths ${parts.map((p) => p.length).join("/")}, header ${JSON.stringify(header.slice(0, 40))}${bad ? `, unexpected characters ${bad}` : ""}`);
     fail(`DATABASE_AUTH_TOKEN does not look like a Turso token (it should start with eyJ). Fix it in ${settings}`);
   }
   if (!/^libsql:\/\/[a-z0-9-]+\.[a-z0-9-]+\.turso\.io$/.test(url.value)) {
