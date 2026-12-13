@@ -104,6 +104,13 @@ function nextOccurrence(d: number, m: number, floor: string): string | undefined
  *   (the offer is still on the bank's page, so it has not ended yet), the start the one before it
  * Day-first dates only. `today` is an ISO date (Sri Lanka time).
  */
+/** "till December 2026" with no day: the offer runs to the end of that month. */
+const TILL_MONTH = new RegExp(String.raw`\b(?:till|until|up\s*to|ends?)\s+(?:the\s+)?(?:end\s+of\s+)?${MONTH_WORD}\s*(\d{4})\b`, "i");
+
+function endOfMonth(y: number, m: number): string {
+  return ymd(y, m, new Date(Date.UTC(y, m, 0)).getUTCDate())!;
+}
+
 export function parseValidity(
   text: string | null | undefined,
   today: string,
@@ -115,7 +122,11 @@ export function parseValidity(
     const mo = month(m[2]!);
     if (mo) found.push({ d: +m[1]!, m: mo, y: m[3] ? +m[3] : undefined });
   }
-  if (found.length === 0) return {};
+  if (found.length === 0) {
+    const tm = TILL_MONTH.exec(spelled);
+    const mo = tm ? month(tm[1]!) : undefined;
+    return tm && mo ? { validUntil: endOfMonth(+tm[2]!, mo) } : {};
+  }
 
   if (found.length === 1) {
     const one = found[0]!;

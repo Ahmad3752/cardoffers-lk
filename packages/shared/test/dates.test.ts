@@ -53,6 +53,10 @@ describe("parseValidity", () => {
     ["Valid from 11 to 20 December 2026", "2026-12-11", "2026-12-20"],
     ["Valid from 19 to 21 November and 11 to 13 December 2026", "2026-11-19", "2026-12-13"],
     ["Valid 5th-9th January 2027", "2027-01-05", "2027-01-09"],
+    // a month with no day: to the end of that month (Commercial Bank)
+    ["Offer valid from 20th to 30th of every month till December 2026", undefined, "2026-12-31"],
+    ["Valid until end of February 2027", undefined, "2027-02-28"],
+    ["Offer valid from 24th to 11th of every month till 31st December 2026", undefined, "2026-12-31"],
   ])("%s", (text, from, until) => {
     const r = parseValidity(text, today);
     expect(r.validFrom).toBe(from);
