@@ -33,6 +33,7 @@ function toRow(o: Offer) {
     validFrom: o.validFrom ?? null,
     validUntil: o.validUntil ?? null,
     imageUrl: o.imageUrl ?? null,
+    via: o.via ?? null,
     removedAt: null,
   };
 }

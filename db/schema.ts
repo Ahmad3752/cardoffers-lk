@@ -78,6 +78,8 @@ export const offers = sqliteTable(
     validUntil: text("valid_until"),
     imageUrl: text("image_url"),
     sourceUrl: text("source_url").notNull(),
+    /** Aggregator the offer was read from, when not the bank itself. */
+    via: text("via"),
     firstSeen: text("first_seen").notNull(),
     lastSeen: text("last_seen").notNull(),
     rawHash: text("raw_hash").notNull(),

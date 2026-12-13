@@ -129,6 +129,8 @@ export const Offer = z.object({
   validUntil: IsoDate.optional(),
   imageUrl: z.url().optional(),
   sourceUrl: z.url(),
+  /** Set when the offer was read from another aggregator, not the bank (e.g. "slcardoffers.com"). */
+  via: z.string().optional(),
   firstSeen: IsoDate,
   lastSeen: IsoDate,
   rawHash: z.string().min(1),
