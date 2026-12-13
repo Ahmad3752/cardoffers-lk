@@ -145,18 +145,26 @@ async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
     return crawl(ctx, (url) => (url === INDEX_URL ? Promise.resolve(index) : ctx.http.getText(url)), 2);
   }
   ctx.log("plain requests get a challenge page; reading the site in Chrome");
-  return withBrowser((getHtml) => crawl(ctx, getHtml, 1), {
-    waitUntil: "domcontentloaded",
-    waitFor: isRealPage,
-    skipAssets: true,
-    settleMs: 300,
-    gapMs: 700,
-  });
+  return withBrowser(
+    async (getHtml) => {
+      // Warm-up: wait until the index really lists categories. That means the challenge has run
+      // and set its cookie, so the following pages load directly.
+      const deadline = Date.now() + 90_000;
+      let warm = await getHtml(INDEX_URL);
+      while (categorySlugs(warm).length === 0 && Date.now() < deadline) warm = await getHtml(INDEX_URL);
+      return crawl(ctx, (url) => (url === INDEX_URL ? Promise.resolve(warm) : getHtml(url)), 1);
+    },
+    { waitUntil: "domcontentloaded", waitFor: isRealPage, settleMs: 500, gapMs: 700, timeoutMs: 45_000 },
+  );
 }
 
-/** The challenge page is ~2 KB (seen 13 Dec 2026); every real page is well over 20 KB. */
+/**
+ * The firewall's challenge page is small and has an empty <title> (seen 13 Dec 2026), and its DOM
+ * grows while the challenge runs, so size alone is not enough. Every real Seylan page has a title.
+ */
 export function isRealPage(html: string): boolean {
-  return html.length > 5000;
+  const title = /<title[^>]*>([^<]*)<\/title>/i.exec(html)?.[1]?.trim() ?? "";
+  return html.length > 5000 && title.length > 0;
 }
 
 async function crawl(ctx: FetchCtx, get: GetText, detailConcurrency: number): Promise<SeylanRaw[]> {
