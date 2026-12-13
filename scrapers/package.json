@@ -6,7 +6,8 @@
   "scripts": {
     "scrape": "tsx src/pipeline/run-all.ts",
     "typecheck": "tsc -p tsconfig.json",
-    "fixture": "tsx src/tools/capture-fixture.ts"
+    "fixture": "tsx src/tools/capture-fixture.ts",
+    "sync-cards": "tsx src/tools/sync-cards.ts"
   },
   "dependencies": {
     "@cardoffers/db": "*",
