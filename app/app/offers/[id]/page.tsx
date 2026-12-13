@@ -76,6 +76,11 @@ export default async function OfferPage({ params }: { params: Params }) {
         View at {bank?.shortName ?? "the bank"}
       </a>
       <p className="mt-2 text-sm text-ink-soft">Check the bank&apos;s page before you pay; it is the final word.</p>
+      {offer.via && (
+        <p className="mt-1 text-sm text-ink-soft">
+          We could not read this bank&apos;s site directly, so this offer was read from {offer.via} and may be out of date.
+        </p>
+      )}
 
       {offer.terms && (
         <section className="mt-10">
