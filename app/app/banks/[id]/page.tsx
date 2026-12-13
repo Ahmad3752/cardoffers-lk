@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChevronLeftIcon, ExternalIcon } from "@/components/icons";
 import { MerchantList } from "@/components/MerchantList";
 import { groupByMerchant } from "@/lib/deals";
 import { findOffers, getBank, lastSuccessfulRun, todayColombo } from "@/lib/queries";
@@ -42,17 +43,27 @@ export default async function BankPage({
 
   return (
     <main className="pt-4">
-      <Link href="/" className="text-sm underline underline-offset-4">
+      <Link
+        href="/"
+        className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-bold text-ink no-underline transition-colors duration-150 hover:bg-mist/60"
+      >
+        <ChevronLeftIcon className="h-4 w-4" />
         All offers
       </Link>
-      <h1 className="mt-4 text-[2rem] leading-tight font-bold">{bank.name}</h1>
-      <p className="mt-2 text-ink-soft">
+      <h1 className="mt-3 text-[2rem] leading-tight font-bold text-balance sm:text-[2.5rem]">{bank.name} card offers</h1>
+      <p className="mt-2 max-w-prose text-ink-soft">
         {rows.length.toLocaleString("en-LK")} live offers at {groups.length.toLocaleString("en-LK")} places.{" "}
         {lastRun
           ? `Last checked ${CHECKED.format(new Date(lastRun.replace(" ", "T") + "Z"))} (Sri Lanka time).`
           : "Not checked yet."}{" "}
-        <a className="underline" href={bank.offersUrl} target="_blank" rel="noopener noreferrer">
-          {bank.shortName}&apos;s offers page
+        <a
+          className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-ink"
+          href={bank.offersUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {bank.shortName}&apos;s own offers page
+          <ExternalIcon className="h-3.5 w-3.5" />
         </a>
       </p>
       <div className="mt-6">
@@ -63,14 +74,14 @@ export default async function BankPage({
               <Link
                 href={`/banks/${bank.id}?show=${shown + PAGE}`}
                 scroll={false}
-                className="mt-6 block rounded-xl border-2 border-ink py-3 text-center font-bold no-underline hover:bg-ink hover:text-paper"
+                className="mt-6 flex min-h-12 items-center justify-center rounded-xl border-2 border-ink font-bold no-underline transition-colors duration-150 hover:bg-ink hover:text-paper"
               >
                 Show {Math.min(PAGE, groups.length - shown)} more places
               </Link>
             )}
           </>
         ) : (
-          <p className="rounded-xl border-2 border-dashed border-mist px-5 py-8">
+          <p className="rounded-2xl border-2 border-dashed border-line bg-card px-5 py-10 text-center">
             No live offers from {bank.shortName} yet. We add banks one at a time; check back soon.
           </p>
         )}
