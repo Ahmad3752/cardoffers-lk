@@ -14,6 +14,9 @@ const shoulders = Big_Shoulders({
   weight: ["800"],
   variable: "--font-shoulders",
   display: "swap",
+  // Next has no metrics for this font, so it cannot size a fallback; the CSS falls back to Arial Narrow.
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "sans-serif"],
 });
 
 export const metadata: Metadata = {
