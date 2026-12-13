@@ -56,6 +56,8 @@ describe("parseValidity", () => {
     // a month with no day: to the end of that month (Commercial Bank)
     ["Offer valid from 20th to 30th of every month till December 2026", undefined, "2026-12-31"],
     ["Valid until end of February 2027", undefined, "2027-02-28"],
+    // "from" names the merchant here, not a start date (Pan Asia)
+    ["Surprises from Junior Warehouse. 20% off on 14th and 15th December 2026.", undefined, "2026-12-15"],
     ["Offer valid from 24th to 11th of every month till 31st December 2026", undefined, "2026-12-31"],
   ])("%s", (text, from, until) => {
     const r = parseValidity(text, today);

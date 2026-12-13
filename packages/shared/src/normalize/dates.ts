@@ -132,7 +132,8 @@ export function parseValidity(
     const one = found[0]!;
     const iso = one.y ? ymd(one.y, one.m, one.d) : nextOccurrence(one.d, one.m, today);
     if (!iso) return {};
-    const startsOnly = /\b(from|starting|starts?|commencing)\b/i.test(spelled) && !/\b(till|until|upto|up to|ends?|expires?)\b/i.test(spelled);
+    // "from" counts only right before a date: "surprises from Junior Warehouse" is not a start.
+    const startsOnly = /\b(?:from|starting|starts?|commencing)(?:\s+(?:on|the))*\s+\d{1,2}(?:st|nd|rd|th)?\b/i.test(spelled) && !/\b(till|until|upto|up to|ends?|expires?)\b/i.test(spelled);
     return startsOnly ? { validFrom: iso } : { validUntil: iso };
   }
 
