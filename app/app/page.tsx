@@ -1,5 +1,6 @@
 import { CATEGORIES } from "@cardoffers/shared";
 import Link from "next/link";
+import { CardIcon, ChevronDownIcon, SearchIcon, XIcon } from "@/components/icons";
 import { MerchantList } from "@/components/MerchantList";
 import { CATEGORY_LABELS, groupByMerchant } from "@/lib/deals";
 import { sortCards } from "@/lib/cards";
@@ -52,126 +53,192 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   const categories = CATEGORIES.filter((c) => counts.get(c));
 
+  const cardName = f.card ? allCards.find((c) => c.id === f.card)?.name : undefined;
+  const active: { label: string; href: string }[] = [
+    f.q ? { label: `“${f.q}”`, href: hrefWith(f, { q: undefined }) } : undefined,
+    f.bank ? { label: bankNames.get(f.bank) ?? f.bank, href: hrefWith(f, { bank: undefined }) } : undefined,
+    f.card ? { label: cardName ?? "My card", href: hrefWith(f, { card: undefined }) } : undefined,
+    f.kind ? { label: f.kind === "credit" ? "Credit cards" : "Debit cards", href: hrefWith(f, { kind: undefined }) } : undefined,
+    f.today ? { label: "Valid today", href: hrefWith(f, { today: false }) } : undefined,
+  ].filter((a): a is { label: string; href: string } => !!a);
+  const filterCount = [f.bank, f.card, f.kind, f.today || undefined].filter(Boolean).length;
+
   return (
     <main>
-      <section className="pt-6 pb-6">
-        <h1 className="text-[2rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.5rem]">
+      <section className="pt-8 pb-6 sm:pt-10">
+        <h1 className="text-[2rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-[2.75rem]">
           Which of my cards gets a discount here?
         </h1>
-        <p className="mt-2 text-ink-soft">
-          {total.toLocaleString("en-LK")} live offers from {banks.map((b) => b.shortName).join(", ") || "Sri Lankan banks"}.
-          Expired offers are never shown.
+        <p className="mt-3 max-w-prose text-ink-soft">
+          {active.length === 0 ? `${total.toLocaleString("en-LK")} live offers from ${banks.length} Sri Lankan banks, ` : `Offers from ${banks.length} Sri Lankan banks, `}
+          checked against each bank&apos;s own website. Expired offers are never shown.
         </p>
 
-        <form action="/" method="get" className="mt-6" role="search">
-          <label htmlFor="q" className="sr-only">
+        <form action="/" method="get" className="mt-6" role="search" aria-label="Find offers">
+          <label htmlFor="q" className="mb-1.5 block text-sm font-bold">
             Shop, restaurant or hotel
           </label>
           <div className="flex gap-2">
-            <input
-              id="q"
-              name="q"
-              type="search"
-              defaultValue={f.q}
-              placeholder="Shop or restaurant"
-              autoComplete="off"
-              enterKeyHint="search"
-              className="min-w-0 flex-1 rounded-xl border-2 border-ink bg-white px-4 py-3 text-lg placeholder:text-ink-soft/70"
-            />
-            <button type="submit" className="rounded-xl bg-ink px-5 py-3 font-bold text-paper hover:bg-ink/90">
+            <div className="relative min-w-0 flex-1">
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink-soft" />
+              <input
+                id="q"
+                name="q"
+                type="search"
+                defaultValue={f.q}
+                placeholder="e.g. Keells or Pizza Hut"
+                autoComplete="off"
+                enterKeyHint="search"
+                className="h-12 w-full rounded-xl border-2 border-ink bg-white pr-3 pl-11 text-base placeholder:text-ink-soft/70 sm:text-lg"
+              />
+            </div>
+            <button
+              type="submit"
+              className="h-12 shrink-0 rounded-xl bg-ink px-5 font-bold text-paper transition-colors duration-150 hover:bg-ink/90"
+            >
               Search
             </button>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          {/* Folded by default so results start high on a phone; opens itself when a filter is set. */}
+          <details className="group mt-3 rounded-2xl border border-mist bg-card" open={filterCount > 0}>
+            <summary className="flex min-h-12 items-center justify-between gap-3 rounded-2xl px-4 font-bold transition-colors duration-150 hover:bg-paper">
+              <span className="inline-flex items-center gap-2">
+                <CardIcon className="h-4 w-4 text-ink-soft" />
+                Filter by bank, card or date
+                {filterCount > 0 && (
+                  <span className="rounded-full bg-ink px-2 text-xs leading-5 text-paper">{filterCount}</span>
+                )}
+              </span>
+              <ChevronDownIcon className="h-4 w-4 text-ink-soft transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+          <fieldset className="border-t border-mist p-4">
+            <legend className="sr-only">Filters</legend>
             {f.category && f.category !== "dining" && <input type="hidden" name="category" value={f.category} />}
-            <label className="sr-only" htmlFor="bank">
-              Bank
-            </label>
-            <select id="bank" name="bank" defaultValue={f.bank ?? ""} className="rounded-lg border border-mist bg-white px-2 py-2">
-              <option value="">All banks</option>
-              {banks.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-            <label className="sr-only" htmlFor="card">
-              My card
-            </label>
-            <select id="card" name="card" defaultValue={f.card ?? ""} className="max-w-[16rem] rounded-lg border border-mist bg-white px-2 py-2">
-              <option value="">Any card</option>
-              {banks
-                .filter((b) => allCards.some((c) => c.bankId === b.id))
-                .map((b) => (
-                  <optgroup key={b.id} label={b.name}>
-                    {sortCards(allCards.filter((c) => c.bankId === b.id)).map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label htmlFor="bank" className="mb-1 block text-sm font-bold">
+                  Bank
+                </label>
+                <select id="bank" name="bank" defaultValue={f.bank ?? ""} className="select h-11 w-full rounded-lg border border-line bg-white px-3">
+                  <option value="">All banks</option>
+                  {banks.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="card" className="mb-1 block text-sm font-bold">
+                  My card
+                </label>
+                <select id="card" name="card" defaultValue={f.card ?? ""} className="select h-11 w-full rounded-lg border border-line bg-white px-3">
+                  <option value="">Any card</option>
+                  {banks
+                    .filter((b) => allCards.some((c) => c.bankId === b.id))
+                    .map((b) => (
+                      <optgroup key={b.id} label={b.name}>
+                        {sortCards(allCards.filter((c) => c.bankId === b.id)).map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </optgroup>
                     ))}
-                  </optgroup>
-                ))}
-            </select>
-            <label className="sr-only" htmlFor="kind">
-              Card type
-            </label>
-            <select id="kind" name="kind" defaultValue={f.kind ?? ""} className="rounded-lg border border-mist bg-white px-2 py-2">
-              <option value="">Credit and debit</option>
-              <option value="credit">Credit cards</option>
-              <option value="debit">Debit cards</option>
-            </select>
-            <label className="flex items-center gap-2 rounded-lg border border-mist bg-white px-3 py-2">
-              <input type="checkbox" name="today" value="1" defaultChecked={f.today} className="accent-leaf" />
-              Valid today
-            </label>
-            <button type="submit" className="rounded-lg px-3 py-2 underline underline-offset-4">
-              Apply
-            </button>
-          </div>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="kind" className="mb-1 block text-sm font-bold">
+                  Card type
+                </label>
+                <select id="kind" name="kind" defaultValue={f.kind ?? ""} className="select h-11 w-full rounded-lg border border-line bg-white px-3">
+                  <option value="">Credit and debit</option>
+                  <option value="credit">Credit cards</option>
+                  <option value="debit">Debit cards</option>
+                </select>
+              </div>
+              <div className="flex items-end gap-2">
+                <label className="flex h-11 flex-1 items-center gap-2.5 rounded-lg border border-line bg-white px-3">
+                  <input type="checkbox" name="today" value="1" defaultChecked={f.today} className="h-4 w-4 accent-leaf" />
+                  Valid today only
+                </label>
+                <button
+                  type="submit"
+                  className="h-11 shrink-0 rounded-lg bg-leaf px-4 font-bold text-white transition-colors duration-150 hover:bg-leaf/90"
+                >
+                  Apply
+                </button>
+              </div>
+            </div>
+          </fieldset>
+          </details>
         </form>
+
+        {active.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-ink-soft">Showing:</span>
+            {active.map((a) => (
+              <Link
+                key={a.label}
+                href={a.href}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-ink px-3 text-paper no-underline transition-colors duration-150 hover:bg-ink/85"
+              >
+                {a.label}
+                <XIcon className="h-3.5 w-3.5" />
+                <span className="sr-only">(remove this filter)</span>
+              </Link>
+            ))}
+            <Link href={hrefWith({}, { category: f.category })} className="min-h-9 px-1 leading-9 underline underline-offset-4">
+              Clear all
+            </Link>
+          </div>
+        )}
       </section>
 
-      <nav aria-label="Categories" className="chips -mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-3">
-        <CategoryChip href={hrefWith(f, { category: "all" })} active={f.category === "all"} label="All" count={total} />
-        {categories.map((c) => (
-          <CategoryChip
-            key={c}
-            href={hrefWith(f, { category: c })}
-            active={f.category === c}
-            label={CATEGORY_LABELS[c]}
-            count={counts.get(c) ?? 0}
-          />
-        ))}
+      {/* Phones: one row that scrolls sideways (fade shows there is more); wider screens: wrap. */}
+      <nav aria-label="Categories" className="relative -mx-4 mb-5 sm:mx-0">
+        <ul className="flex gap-2 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none]">
+          <li className="shrink-0">
+            <CategoryChip href={hrefWith(f, { category: "all" })} active={f.category === "all"} label="All" count={total} />
+          </li>
+          {categories.map((c) => (
+            <li key={c} className="shrink-0">
+              <CategoryChip href={hrefWith(f, { category: c })} active={f.category === c} label={CATEGORY_LABELS[c]} count={counts.get(c) ?? 0} />
+            </li>
+          ))}
+        </ul>
       </nav>
 
       {groups.length > 0 ? (
         <>
-          <p className="mb-2 text-sm text-ink-soft">
+          <p className="mb-3 text-sm text-ink-soft" aria-live="polite">
             {groups.length.toLocaleString("en-LK")} {groups.length === 1 ? "place" : "places"}, best deal first
-            {f.today ? `, usable today` : ""}
+            {f.today ? ", usable today" : ""}
           </p>
           <MerchantList groups={visible} bankNames={bankNames} today={today} />
           {groups.length > visible.length && (
             <Link
               href={`${hrefWith(f, {})}${hrefWith(f, {}).includes("?") ? "&" : "?"}show=${shown + PAGE}`}
               scroll={false}
-              className="mt-6 block rounded-xl border-2 border-ink py-3 text-center font-bold no-underline hover:bg-ink hover:text-paper"
+              className="mt-6 flex min-h-12 items-center justify-center rounded-xl border-2 border-ink font-bold no-underline transition-colors duration-150 hover:bg-ink hover:text-paper"
             >
               Show {Math.min(PAGE, groups.length - visible.length)} more places
             </Link>
           )}
         </>
       ) : (
-        <div className="rounded-xl border-2 border-dashed border-mist px-5 py-8">
-          <p className="font-bold">No live offers match{f.q ? ` “${f.q}”` : ""}.</p>
-          <p className="mt-1 text-ink-soft">
-            Try the shop&apos;s shorter name, or{" "}
-            <Link className="underline" href={hrefWith({ q: f.q }, { category: "all" })}>
-              search all categories and banks
-            </Link>
-            .
+        <div className="rounded-2xl border-2 border-dashed border-line bg-card px-5 py-10 text-center">
+          <p className="text-lg font-bold">No live offers match{f.q ? ` “${f.q}”` : " these filters"}.</p>
+          <p className="mx-auto mt-1 max-w-prose text-ink-soft">
+            Try the shop&apos;s shorter name, or remove a filter.
           </p>
+          <Link
+            className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-ink px-5 font-bold text-paper no-underline hover:bg-ink/90"
+            href={hrefWith({ q: f.q }, { category: "all" })}
+          >
+            Search all categories and banks
+          </Link>
         </div>
       )}
     </main>
@@ -183,11 +250,12 @@ function CategoryChip({ href, active, label, count }: { href: string; active: bo
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm whitespace-nowrap no-underline ${
-        active ? "border-ink bg-ink text-paper" : "border-mist bg-white text-ink hover:border-ink"
+      className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm whitespace-nowrap no-underline transition-colors duration-150 ${
+        active ? "border-ink bg-ink font-bold text-paper" : "border-line bg-card text-ink hover:border-ink"
       }`}
     >
-      {label} <span className={active ? "text-paper/70" : "text-ink-soft"}>{count}</span>
+      {label}
+      <span className={`tabular-nums ${active ? "text-paper/75" : "text-ink-soft"}`}>{count.toLocaleString("en-LK")}</span>
     </Link>
   );
 }
