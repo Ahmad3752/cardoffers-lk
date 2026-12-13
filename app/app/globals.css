@@ -2,12 +2,18 @@
 
 @theme {
   --color-paper: #f5f7f4;
+  --color-card: #ffffff;
   --color-ink: #12302b;
   --color-ink-soft: #4b625d;
   --color-thambili: #e8762b;
   --color-thambili-deep: #b85414;
+  /* "Ends soon" badge: dark orange text on a pale orange wash, 5.9:1. */
+  --color-soon: #8f3f0c;
+  --color-soon-wash: #fdeedf;
   --color-leaf: #2f7d5b;
+  --color-leaf-wash: #e6f2ec;
   --color-mist: #dde5e1;
+  --color-line: #c9d4cf;
 
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
   --font-sign: var(--font-shoulders), "Arial Narrow", sans-serif;
@@ -27,7 +33,15 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-thambili);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+a,
+button,
+summary,
+select,
+label:has(input[type="checkbox"]) {
+  cursor: pointer;
 }
 
 /* The one loud element: discount figures set like a shop sign. */
@@ -42,22 +56,25 @@ body {
 
 details > summary {
   list-style: none;
-  cursor: pointer;
 }
 details > summary::-webkit-details-marker {
   display: none;
 }
 
-.chips {
-  scrollbar-width: none;
-}
-.chips::-webkit-scrollbar {
-  display: none;
+/* Native selects with our own chevron, so every filter looks the same across browsers. */
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b625d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
