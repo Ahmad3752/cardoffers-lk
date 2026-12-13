@@ -2,7 +2,7 @@
 // bank's JavaScript challenge (Sucuri, Imperva) runs and sets its cookie, then read the HTML.
 // Uses the Chrome already installed on the machine (GitHub's Ubuntu runners have it too), so
 // there is no browser download. Set CHROME_PATH to point at a different Chrome binary.
-import { type Browser, chromium } from "playwright-core";
+import { type Browser, chromium, type Page } from "playwright-core";
 
 export interface BrowserPageOptions {
   /** Wait after the page loads, for scripts that render offers late. */
@@ -12,6 +12,12 @@ export interface BrowserPageOptions {
   timeoutMs?: number;
   /** "networkidle" waits for trackers too; "domcontentloaded" is faster on busy sites. */
   waitUntil?: "networkidle" | "domcontentloaded" | "load";
+  /**
+   * Keep reading the page (up to `timeoutMs`) until its HTML contains this text. Use with
+   * "domcontentloaded" on pages that never go network-idle: the bank's JavaScript challenge may
+   * reload the page first, so we poll instead of trusting the first load.
+   */
+  waitForText?: string;
 }
 
 export type GetHtml = (url: string) => Promise<string>;
@@ -21,7 +27,7 @@ const CHALLENGE = (html: string) =>
 
 /** Opens Chrome once and hands `fn` a polite, one-tab `getHtml`. Chrome is closed afterwards. */
 export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts: BrowserPageOptions = {}): Promise<T> {
-  const { settleMs = 2000, gapMs = 1500, timeoutMs = 60_000, waitUntil = "networkidle" } = opts;
+  const { settleMs = 2000, gapMs = 1500, timeoutMs = 60_000, waitUntil = "networkidle", waitForText } = opts;
   let browser: Browser | undefined;
   try {
     browser = await chromium.launch(
@@ -34,13 +40,25 @@ export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts:
       first = false;
       await page.goto(url, { waitUntil, timeout: timeoutMs });
       await page.waitForTimeout(settleMs);
-      const html = await page.content();
+      const html = waitForText ? await pollForText(page, waitForText, timeoutMs) : await page.content();
       if (CHALLENGE(html)) throw new Error(`blocked: challenge page still showing for ${url}`);
       return html;
     };
     return await fn(getHtml);
   } finally {
     await browser?.close();
+  }
+}
+
+/** Reads the page every second until its HTML contains `text`; returns the last HTML read either way. */
+async function pollForText(page: Page, text: string, timeoutMs: number): Promise<string> {
+  const deadline = Date.now() + timeoutMs;
+  let html = "";
+  for (;;) {
+    // content() throws while a challenge reload is navigating; just try again.
+    html = await page.content().catch(() => html);
+    if (html.includes(text) || Date.now() > deadline) return html;
+    await page.waitForTimeout(1000);
   }
 }
 

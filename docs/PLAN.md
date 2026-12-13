@@ -161,5 +161,6 @@ If still blocked: follow the escalation steps in CLAUDE.md (13 Dec 2026). Note t
 - Merchant matching across banks (same restaurant → one merchant row)
 - "My cards" (saved in localStorage) → show only my offers
 - Claude Haiku extraction for poster/PDF offers
-- Daily cron (GitHub Actions / Railway) + Postgres
+- [x] Daily cron: GitHub Actions (`.github/workflows/scrape.yml`), done 13 Dec 2026 (see PROGRESS.md → Deployment)
+- Postgres (only if Turso stops fitting)
 - SEO landing pages, analytics (PostHog), alerts

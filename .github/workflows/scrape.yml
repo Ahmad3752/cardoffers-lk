@@ -1,0 +1,68 @@
+# Daily scrape: reads every bank and writes the offers into Turso. The site on Vercel reads
+# Turso on every request, so new offers show up as soon as this finishes (no redeploy needed).
+name: Daily scrape
+
+on:
+  schedule:
+    # 22:37 UTC = 04:07 Sri Lanka time (UTC+5:30). Off the hour, since GitHub delays :00 jobs.
+    - cron: "37 22 * * *"
+  # "Run workflow" button in the Actions tab.
+  workflow_dispatch:
+  # Run once whenever this file changes, so a new setup is tested straight away.
+  push:
+    branches: [main]
+    paths: [".github/workflows/scrape.yml"]
+
+# Never two scrapes at once (they would race on the same rows).
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    # A full run took ~22 minutes on 13 Dec 2026 (Seylan is the slowest).
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      # Without these the db package falls back to a local SQLite file and the run would
+      # "succeed" into a file that is thrown away. Fail loudly instead.
+      - name: Check database secrets
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$DATABASE_AUTH_TOKEN" ]; then
+            echo "::error::Set DATABASE_URL and DATABASE_AUTH_TOKEN in Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          case "$DATABASE_URL" in libsql://*) ;; *) echo "::error::DATABASE_URL must start with libsql://"; exit 1 ;; esac
+
+      # Pan Asia and Union Bank load in the Google Chrome that GitHub's Ubuntu runners include.
+      # The step fails if any bank fails (GitHub emails you); the other banks' offers are still saved.
+      - name: Scrape all banks into Turso
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+        run: npm run scrape
+
+  # GitHub turns off scheduled workflows in public repos after 60 days without activity.
+  # This keeps the schedule alive through the API (no dummy commits).
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: gautamkrishnar/keepalive-workflow@v2

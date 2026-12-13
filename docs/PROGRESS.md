@@ -115,3 +115,24 @@ Caveats:
 - slcardoffers.com answers HTTP 429 to quick runs: the adapter waits 1.5 s per page and honours Retry-After.
 - Commercial Bank's CloudFront blocks one IP after ~75 quick requests; the adapter waits 2.5 s per offer page.
 - Pan Asia and Union need Google Chrome installed where the scraper runs (GitHub's Ubuntu runners have it).
+
+---
+
+# Deployment (13 Dec 2026)
+
+Everything runs on free plans and needs no laptop.
+
+| Piece | Where | Notes |
+|---|---|---|
+| Database | Turso, `aws-ap-south-1` (Mumbai) | `DATABASE_URL` + `DATABASE_AUTH_TOKEN` (local: `.ENV`, never committed) |
+| Site | Vercel project `cardoffers-lk`, https://cardoffers-lk-roan.vercel.app | Root directory `app`, install command `cd .. && npm ci` (the whole monorepo, so root dev tools like vitest are there for the type check), Node 22, functions in `bom1` (Mumbai, next to Turso) |
+| Daily scrape | GitHub Actions, `.github/workflows/scrape.yml` | 04:07 Sri Lanka time; "Run workflow" button for a manual run; same two values as repo secrets; keepalive job stops GitHub disabling the schedule after 60 quiet days |
+
+- Pages are `force-dynamic` and read Turso on each request, so a finished scrape is live at once. No redeploy.
+- A run fails (GitHub emails the owner) if any bank fails; the sanity gate keeps that bank's last good offers.
+- Pan Asia timed out waiting for "network idle" (its page never goes quiet). It now waits for the DOM and then
+  for the inline `arr_offers` list.
+- Watch Turso's free 500M rows-read/month: every page view scans the offers table. If traffic grows, cache
+  pages and clear the cache after each scrape.
+- Vercel Hobby is for non-commercial use. Adding ads or affiliate links means moving to Pro or another host.
+- To run a scrape from the laptop against Turso: load `.ENV` into the terminal first, or it writes to `db/local.db`.
