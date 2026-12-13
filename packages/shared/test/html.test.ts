@@ -6,6 +6,10 @@ describe("decodeEntities", () => {
     expect(decodeEntities("Visa&reg; &amp; Mastercard&#174; &#x27;Gold&#x27;")).toBe("Visa® & Mastercard® 'Gold'");
   });
 
+  it("decodes the spacing entities Sampath uses (&ensp;)", () => {
+    expect(stripHtml("Stay Period &ensp;&ensp;&ensp; - Valid from 21st")).toBe("Stay Period - Valid from 21st");
+  });
+
   it("leaves unknown entities untouched", () => {
     expect(decodeEntities("a &foo; b")).toBe("a &foo; b");
   });
