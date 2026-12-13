@@ -9,16 +9,16 @@ Started 2026-12-11. Plan: `docs/ALL_BANKS.md`. If a session ends, the next one c
 | People's Bank | done | 539 | category pages (credit + debit); REST API 403 so not used; ~2.5 min run | no |
 | NDB | done | 198 | list page + 198 detail pages (~1.7 min run) | no |
 | Seylan | done | 358 | category pages (credit+debit) + 358 offer pages for dates and terms (~12 min run) | no |
-| Pan Asia | blocked | 0 | Sucuri JavaScript challenge (307 'You are being redirected') instead of the page | no |
-| Union Bank | blocked | 0 | Imperva/Incapsula JavaScript challenge, no offers in the response | no |
-| Cargills | needs-ai-extraction | 0 | Offers are poster images + T&C PDFs, no text in the HTML; samples in fixtures/cargills/samples | no (needs AI extraction, built later) |
+| Pan Asia | done | 159 | 13 Dec: headless Chrome passes the Sucuri challenge; inline `arr_offers` array | no |
+| Union Bank | done | 66 | 13 Dec: headless Chrome passes the Imperva challenge; category pages + offer pages (~10 min run) | no |
+| Cargills | done (via aggregator) | 38 | 13 Dec: read from slcardoffers.com (the bank posts images + PDFs); data last checked there Nov 9 / Aug 31 | no |
 | NSB | done | 22 | WordPress posts + post pages; mostly expired debit offers; REST API 500 so not used | no |
 | HSBC | stuck | 0 | offers page URL not found: guessed URLs 404, sitemap has no card pages | no |
 | Standard Chartered | stuck | 0 | no offers pages; its Sri Lankan cards are serviced by DFCC, so those offers are in the DFCC data | no |
-| Commercial Bank | blocked | 0 | CloudFront 403 'Request blocked' for our honest User-Agent | no |
+| Commercial Bank | done | 118 | 13 Dec: browser User-Agent; list + offer pages, slowed to stay under CloudFront's rate limit (~6 min run) | no |
 | BOC | done | 68 | category pages + the site's own ?page=N JSON (6 per page); ~16 s run | no |
 | Nations Trust | done | 284 | list page only: detail pages answer 403 after ~100 requests, so no card types/caps yet (TODO slow enrich) | no |
-| Sampath | needs-user | 0 | API returns data:[] (total 100) without something the browser sends; steps for the user in SOURCES.md | yes |
+| Sampath | done (via aggregator) | 103 | 13 Dec: read from slcardoffers.com until Sampath's own API works for us; data last checked there Nov 9 | optional (cURL) |
 
 
 Card picker: done (My card dropdown after Bank; `data/cards.json`; `offer_cards` filled after every scrape).
@@ -74,3 +74,45 @@ Final checks (11 Dec 2026): typecheck clean, 24 test files / 280 tests pass, `np
 - HNB showed "updated 1285" because every offer hash changed when eligibility fields were added. This is expected once.
 - DFCC has no debit offers. NSB offers are mostly expired.
 - Unblocking: Sampath (needs-user), Pan Asia / Union / Commercial (bank permission), Cargills (AI extraction), HSBC (a URL).
+
+---
+
+# Update: blocked banks unblocked (13 Dec 2026)
+
+The owner changed the scraping rules (CLAUDE.md, "block escalation"): browser User-Agent first, then a real
+headless browser, and other aggregators as a fallback source. CAPTCHAs are still never solved; polite limits stay.
+
+| Bank | Status | Live offers | Source type |
+|---|---|---|---|
+| HNB | done | 1248 | JSON API |
+| People's Bank | done | 514 | HTML category pages |
+| Seylan | done | 351 | HTML list + detail pages |
+| Nations Trust | done (list only) | 277 | HTML list page |
+| NDB | done | 177 | HTML list + detail pages |
+| Pan Asia | done | 156 | headless Chrome, inline offer array |
+| DFCC | done | 145 | Next.js page data |
+| Commercial Bank | done | 118 | HTML, browser User-Agent |
+| Sampath | via slcardoffers.com | 103 | aggregator pages (JSON-LD) |
+| BOC | done | 68 | HTML + the site's own JSON |
+| Union Bank | done | 63 | headless Chrome, HTML |
+| Cargills | via slcardoffers.com | 38 | aggregator pages (JSON-LD) |
+| NSB | done | 12 | WordPress posts |
+| HSBC | stuck | 0 | no offers URL found |
+| Standard Chartered | stuck | 0 | no offers pages (offers appear under DFCC) |
+
+**13 banks, 3270 live offers** (live = not removed, end date empty or on/after 2026-12-13). 141 of them were read via
+slcardoffers.com and say so on the offer page.
+
+- By category: fashion 949, dining 399, hotels 343, other 335, leisure 294, home 203, online 193, travel 162,
+  automotive 123, electronics 98, health 96, supermarket 71, fuel 4.
+- Who the offer is for: credit only 1709, debit only 408, any card 694, specific cards 459; 282 do not say (shown
+  with "Cards not stated by the bank").
+- Card links: 17053 across 3391 offers; 55 cards in `data/cards.json`.
+
+Caveats:
+- Sampath and Cargills data comes from another aggregator and was last checked there on 9 Nov 2026 (8 Cargills
+  offers on 31 Aug). End dates are still in the future, but details may have changed. Sampath's own API is still
+  the better source; the cURL from DevTools (SOURCES.md) would let us read it directly.
+- slcardoffers.com answers HTTP 429 to quick runs: the adapter waits 1.5 s per page and honours Retry-After.
+- Commercial Bank's CloudFront blocks one IP after ~75 quick requests; the adapter waits 2.5 s per offer page.
+- Pan Asia and Union need Google Chrome installed where the scraper runs (GitHub's Ubuntu runners have it).
