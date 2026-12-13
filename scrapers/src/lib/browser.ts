@@ -24,11 +24,22 @@ export interface BrowserPageOptions {
 
 export type GetHtml = (url: string) => Promise<string>;
 
+/** What a browser session can hand to plain requests after passing a challenge. */
+export interface BrowserSession {
+  /** `Cookie` header value for this URL, from the browser's cookie jar. */
+  cookieHeader(url: string): Promise<string>;
+  /** The browser's own User-Agent (some firewalls tie their cookie to it). */
+  userAgent(): Promise<string>;
+}
+
 const CHALLENGE = (html: string) =>
   /<title>\s*You are being redirected/i.test(html) || /_Incapsula_Resource/.test(html.slice(0, 600));
 
 /** Opens Chrome once and hands `fn` a polite, one-tab `getHtml`. Chrome is closed afterwards. */
-export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts: BrowserPageOptions = {}): Promise<T> {
+export async function withBrowser<T>(
+  fn: (getHtml: GetHtml, session: BrowserSession) => Promise<T>,
+  opts: BrowserPageOptions = {},
+): Promise<T> {
   const { settleMs = 2000, gapMs = 1500, timeoutMs = 60_000, waitUntil = "networkidle", waitFor, skipAssets = false } = opts;
   let browser: Browser | undefined;
   try {
@@ -51,7 +62,11 @@ export async function withBrowser<T>(fn: (getHtml: GetHtml) => Promise<T>, opts:
       if (CHALLENGE(html)) throw new Error(`blocked: challenge page still showing for ${url}`);
       return html;
     };
-    return await fn(getHtml);
+    const session: BrowserSession = {
+      cookieHeader: async (url) => (await page.context().cookies(url)).map((c) => `${c.name}=${c.value}`).join("; "),
+      userAgent: () => page.evaluate(() => navigator.userAgent),
+    };
+    return await fn(getHtml, session);
   } finally {
     await browser?.close();
   }

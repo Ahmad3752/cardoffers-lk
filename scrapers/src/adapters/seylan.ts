@@ -144,15 +144,51 @@ async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
   if (categorySlugs(index).length > 0) {
     return crawl(ctx, (url) => (url === INDEX_URL ? Promise.resolve(index) : ctx.http.getText(url)), 2);
   }
-  ctx.log("plain requests get a challenge page; reading the site in Chrome");
+  ctx.log("plain requests get a challenge page; passing it in Chrome, then reading with its cookie");
   return withBrowser(
-    async (getHtml) => {
-      // Warm-up: wait until the index really lists categories. That means the challenge has run
-      // and set its cookie, so the following pages load directly.
-      const deadline = Date.now() + 90_000;
-      let warm = await getHtml(INDEX_URL);
-      while (categorySlugs(warm).length === 0 && Date.now() < deadline) warm = await getHtml(INDEX_URL);
-      return crawl(ctx, (url) => (url === INDEX_URL ? Promise.resolve(warm) : getHtml(url)), 1);
+    async (getHtml, session) => {
+      // Only one thing uses the Chrome tab at a time (the detail crawl runs two requests at once).
+      let queue: Promise<unknown> = Promise.resolve();
+      const exclusive = <T>(task: () => Promise<T>): Promise<T> => {
+        const run = queue.then(task);
+        queue = run.catch(() => undefined);
+        return run;
+      };
+
+      let headers: Record<string, string> = {};
+      let passes = 0;
+      // Load the index in Chrome until it really lists categories: the challenge has then run and
+      // set its cookie. Plain requests carry that cookie and Chrome's User-Agent afterwards.
+      const pass = () =>
+        exclusive(async () => {
+          passes++;
+          const deadline = Date.now() + 90_000;
+          let html = await getHtml(INDEX_URL);
+          while (categorySlugs(html).length === 0 && Date.now() < deadline) html = await getHtml(INDEX_URL);
+          headers = {
+            "user-agent": await session.userAgent(),
+            cookie: await session.cookieHeader(INDEX_URL),
+            accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "accept-language": "en-US,en;q=0.9",
+          };
+          return html;
+        });
+
+      const index = await pass();
+      const get: GetText = async (url) => {
+        if (url === INDEX_URL) return index;
+        let html = await ctx.http.getText(url, { headers });
+        if (isRealPage(html)) return html;
+        // The cookie expired (the challenge came back): pass it again, a limited number of times.
+        if (passes < 30) {
+          ctx.log("challenge again; passing it in Chrome");
+          await pass();
+          html = await ctx.http.getText(url, { headers });
+          if (isRealPage(html)) return html;
+        }
+        return exclusive(() => getHtml(url)); // last resort: this page in Chrome itself
+      };
+      return crawl(ctx, get, 2);
     },
     { waitUntil: "domcontentloaded", waitFor: isRealPage, settleMs: 500, gapMs: 700, timeoutMs: 45_000 },
   );
