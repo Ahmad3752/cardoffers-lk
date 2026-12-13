@@ -290,5 +290,93 @@
     "bankId": "ntb",
     "name": "Nations Trust Debit Card",
     "kind": "debit"
+  },
+  {
+    "id": "commercial-bank-visa-credit",
+    "bankId": "commercial-bank",
+    "name": "ComBank Visa Credit Card",
+    "kind": "credit",
+    "network": "visa"
+  },
+  {
+    "id": "commercial-bank-mastercard-credit",
+    "bankId": "commercial-bank",
+    "name": "ComBank Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "commercial-bank-debit",
+    "bankId": "commercial-bank",
+    "name": "ComBank Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "pan-asia-mastercard-credit",
+    "bankId": "pan-asia",
+    "name": "Pan Asia Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "pan-asia-debit",
+    "bankId": "pan-asia",
+    "name": "Pan Asia Debit Card",
+    "kind": "debit",
+    "network": "visa"
+  },
+  {
+    "id": "union-bank-visa-credit",
+    "bankId": "union-bank",
+    "name": "Union Bank Visa Credit Card",
+    "kind": "credit",
+    "network": "visa"
+  },
+  {
+    "id": "union-bank-debit",
+    "bankId": "union-bank",
+    "name": "Union Bank Visa Debit Card",
+    "kind": "debit",
+    "network": "visa"
+  },
+  {
+    "id": "sampath-visa-credit",
+    "bankId": "sampath",
+    "name": "Sampath Visa Credit Card",
+    "kind": "credit",
+    "network": "visa"
+  },
+  {
+    "id": "sampath-mastercard-credit",
+    "bankId": "sampath",
+    "name": "Sampath Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "sampath-amex-credit",
+    "bankId": "sampath",
+    "name": "Sampath American Express Credit Card",
+    "kind": "credit",
+    "network": "amex"
+  },
+  {
+    "id": "sampath-debit",
+    "bankId": "sampath",
+    "name": "Sampath Debit Card",
+    "kind": "debit"
+  },
+  {
+    "id": "cargills-mastercard-credit",
+    "bankId": "cargills",
+    "name": "Cargills Bank Mastercard Credit Card",
+    "kind": "credit",
+    "network": "mastercard"
+  },
+  {
+    "id": "cargills-debit",
+    "bankId": "cargills",
+    "name": "Cargills Bank Debit Card",
+    "kind": "debit"
   }
 ]

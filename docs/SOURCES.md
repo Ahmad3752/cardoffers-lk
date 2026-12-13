@@ -242,7 +242,7 @@ Tiers, lowest first: classic, gold, titanium, platinum, signature, world, infini
 | HNB | product pages in `https://www.hnb.lk/sitemap.xml` (`/personal/cards/hnb-credit-cards/...`, co-branded, affinity, corporate, `hnb-debit-card`) | all products; school/club affinity cards are one entry |
 | Seylan | "Cards" menu on `https://www.seylan.lk` (7 credit, 7 debit, pre-paid and travel cards) | all products in the menu |
 | NDB | `https://www.ndbbank.com/cards/credit-cards`, `/cards/debit-cards` (Platinum, Signature, Infinite tiers, debit) | tiers only; affinity cards not listed |
-| DFCC, People's Bank, NSB, BOC, Nations Trust | their card product pages could not be read from this machine (JavaScript pages or empty) | **generic only**: credit by network and one debit card; refine when someone checks the bank's cards page |
+| DFCC, People's Bank, NSB, BOC, Nations Trust, Commercial Bank, Pan Asia, Union Bank, Sampath, Cargills | their card product pages could not be read from this machine (JavaScript pages or empty) | **generic only**: credit by network and one debit card; refine when someone checks the bank's cards page |
 
 An offer names who it is for in `appliesTo` (all-credit, all-debit, all-cards or specific) plus `eligibilityUncertain`. `offer_cards` links each live offer
 to the cards of its bank that get it; an offer that does not say stays linked to every card of its bank, and a "specific" offer that fits none of our
