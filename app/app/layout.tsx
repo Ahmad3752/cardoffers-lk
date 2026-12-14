@@ -41,8 +41,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <header className="border-b border-mist bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/80 sticky top-0 z-40">
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 px-4">
-            <Link href="/" className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-ink no-underline">
-              cardoffers<span className="text-accent">.lk</span>
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-lg font-bold tracking-tight text-ink no-underline">
+              {/* Same mark as app/icon.svg (the tab icon). */}
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" className="h-7 w-7 shrink-0">
+                <rect width="64" height="64" rx="14" fill="#1a5fb4" />
+                <circle cx="21" cy="21" r="7.5" fill="#fff" />
+                <circle cx="43" cy="43" r="7.5" fill="#fff" />
+                <path d="M46 15 18 49" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+              </svg>
+              <span>
+                cardoffers<span className="text-accent">.lk</span>
+              </span>
             </Link>
             <p className="hidden text-sm text-ink-soft sm:block">Every bank card offer in Sri Lanka, in one place</p>
           </div>
