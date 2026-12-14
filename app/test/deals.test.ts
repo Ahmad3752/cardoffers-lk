@@ -9,6 +9,8 @@ import {
   headline,
   isUpTo,
   merchantKey,
+  sortGroups,
+  tagText,
 } from "../lib/deals";
 
 const deal = (over: Partial<Deal>): Deal => ({
@@ -108,5 +110,38 @@ describe("formatExpiry", () => {
     expect(formatExpiry("2026-12-31", "2026-12-11")).toEqual({ text: "Until 31 Dec", soon: false });
     expect(formatExpiry("2027-03-31", "2026-12-11")).toEqual({ text: "Until 31 Mar 2027", soon: false });
     expect(formatExpiry(null, "2026-12-11")).toEqual({ text: "No end date stated", soon: false });
+  });
+});
+
+describe("tagText", () => {
+  it("writes the short green tag for each kind of deal", () => {
+    expect(tagText(deal({}))).toBe("25% OFF");
+    expect(tagText(deal({ title: "Up to 70% off spare parts", value: 70 }))).toBe("Up to 70% OFF");
+    expect(tagText(deal({ offerType: "fixed", value: 5000 }))).toBe("Rs 5,000 OFF");
+    expect(tagText(deal({ offerType: "cashback", value: 10 }))).toBe("10% CASHBACK");
+    expect(tagText(deal({ offerType: "bogo", value: null }))).toBe("1+1 FREE");
+    expect(tagText(deal({ offerType: "installment", value: 12 }))).toBe("0% for 12 mo");
+    expect(tagText(deal({ offerType: "other", value: null }))).toBe("DEAL");
+  });
+});
+
+describe("sortGroups", () => {
+  const groups = groupByMerchant([
+    deal({ id: "a", merchantName: "Zest", value: 40, validUntil: "2026-12-31" }),
+    deal({ id: "b", merchantName: "apple", value: 10, validUntil: null }),
+    deal({ id: "c", merchantName: "Mango", value: 20, validUntil: "2027-01-31" }),
+    deal({ id: "d", bankId: "boc", merchantName: "Mango", value: 15, validUntil: "2026-12-20" }),
+  ]);
+
+  it("keeps best deal first by default", () => {
+    expect(sortGroups(groups, "best").map((g) => g.name)).toEqual(["Zest", "Mango", "apple"]);
+  });
+
+  it("orders by the earliest end date in the group, no end date last", () => {
+    expect(sortGroups(groups, "ending").map((g) => g.name)).toEqual(["Mango", "Zest", "apple"]);
+  });
+
+  it("orders by name, ignoring case", () => {
+    expect(sortGroups(groups, "name").map((g) => g.name)).toEqual(["apple", "Mango", "Zest"]);
   });
 });

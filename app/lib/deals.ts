@@ -100,6 +100,40 @@ export function headline(d: Pick<Deal, "offerType" | "value">): { figure: string
   }
 }
 
+/** The short green tag on a list row: "30% OFF", "Up to 70% OFF", "Rs 5,000 OFF", "0% for 12 mo". */
+export function tagText(d: Pick<Deal, "offerType" | "value" | "title">): string {
+  const v = d.value ?? undefined;
+  switch (d.offerType) {
+    case "percent":
+      return v ? `${isUpTo(d.title) ? "Up to " : ""}${v}% OFF` : "DEAL";
+    case "cashback":
+      return v ? `${v}% CASHBACK` : "CASHBACK";
+    case "fixed":
+      return v ? `${formatLkr(v)} OFF` : "DEAL";
+    case "bogo":
+      return "1+1 FREE";
+    case "installment":
+      return v ? `0% for ${v} mo` : "0% PLAN";
+    default:
+      return "DEAL";
+  }
+}
+
+export type SortKey = "best" | "ending" | "name";
+
+export const SORT_LABELS: Record<SortKey, string> = { best: "Best deal", ending: "Ending soon", name: "Name A–Z" };
+
+/** Groups arrive best-deal first (groupByMerchant). Ending soon: the group's earliest end date; no end date last. */
+export function sortGroups(groups: MerchantGroup[], sort: SortKey): MerchantGroup[] {
+  if (sort === "name") return [...groups].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  if (sort === "ending") {
+    const end = (g: MerchantGroup) =>
+      [g.best, ...g.others].map((d) => d.validUntil).filter((d): d is string => !!d).sort()[0] ?? "9999-12-31";
+    return [...groups].sort((a, b) => end(a).localeCompare(end(b)) || dealScore(b.best) - dealScore(a.best));
+  }
+  return groups;
+}
+
 const DAY_NAMES: Record<string, string> = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" };
 
 export function formatDays(days: string[] | "all"): string | undefined {
