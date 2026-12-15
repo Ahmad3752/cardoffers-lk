@@ -102,6 +102,15 @@ export class PoliteHttp {
   }
 
   async get(url: string, init: { headers?: Record<string, string> } = {}): Promise<Response> {
+    return this.request(url, init, async (res) => res);
+  }
+
+  /**
+   * One request with retries. `read` runs inside the retry loop and under the same timeout, so a
+   * slow or broken body (e.g. People's Bank's ~340 KB pages from a US runner, 15 Dec 2026) is
+   * retried like any other network error instead of failing the bank on the first try.
+   */
+  private async request<T>(url: string, init: { headers?: Record<string, string> }, read: (res: Response) => Promise<T>): Promise<T> {
     let lastError: unknown;
     for (let attempt = 0; attempt <= this.opts.retries; attempt++) {
       if (attempt > 0) await sleep(this.opts.backoffMs * 2 ** (attempt - 1));
@@ -122,22 +131,21 @@ export class PoliteHttp {
           continue;
         }
         if (!res.ok) throw new HttpError(url, res.status);
-        return res;
+        return await read(res);
       } catch (err) {
         if (err instanceof BlockedError || err instanceof HttpError) throw err;
-        lastError = err; // network error / timeout: retry
+        lastError = err; // network error / timeout (headers or body): retry
       }
     }
     throw lastError instanceof Error ? lastError : new Error(String(lastError));
   }
 
   async getJson<T = unknown>(url: string, init?: { headers?: Record<string, string> }): Promise<T> {
-    const res = await this.get(url, init);
-    return (await res.json()) as T;
+    // Parse outside the retry loop: a page that is not JSON won't become JSON on a second try.
+    return JSON.parse(await this.getText(url, init)) as T;
   }
 
-  async getText(url: string, init?: { headers?: Record<string, string> }): Promise<string> {
-    const res = await this.get(url, init);
-    return res.text();
+  async getText(url: string, init: { headers?: Record<string, string> } = {}): Promise<string> {
+    return this.request(url, init, (res) => res.text());
   }
 }

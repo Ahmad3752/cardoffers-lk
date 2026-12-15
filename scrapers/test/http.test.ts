@@ -45,6 +45,34 @@ describe("PoliteHttp", () => {
     expect(n).toBe(3);
   });
 
+  it("retries when the body times out after the headers arrived", async () => {
+    let n = 0;
+    stubFetch(() => {
+      n++;
+      if (n === 1) {
+        const body = new ReadableStream({
+          start(c) {
+            c.error(new DOMException("The operation was aborted due to timeout", "TimeoutError"));
+          },
+        });
+        return new Response(body);
+      }
+      return new Response("<html>offers</html>");
+    });
+    expect(await new PoliteHttp({ delayMs: 0, backoffMs: 1 }).getText("https://bank.example/big")).toBe("<html>offers</html>");
+    expect(n).toBe(2);
+  });
+
+  it("does not retry a page that is not JSON", async () => {
+    let n = 0;
+    stubFetch(() => {
+      n++;
+      return new Response("<html>not json</html>");
+    });
+    await expect(new PoliteHttp({ delayMs: 0, backoffMs: 1 }).getJson("https://bank.example/x")).rejects.toBeInstanceOf(SyntaxError);
+    expect(n).toBe(1);
+  });
+
   it("gives up after 3 retries", async () => {
     let n = 0;
     stubFetch(() => {
