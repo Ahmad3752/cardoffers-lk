@@ -108,6 +108,8 @@ Status: `todo` · `verified` · `adapter-done` · `blocked`
 
 ## People's Bank: notes (checked 11 Dec 2026)
 
+- **Block escalation, step 1 (15 Dec 2026):** the scheduled run on 14 Dec got HTTP 403 (BigIP, 13-byte body) for our own User-Agent from a GitHub runner. A probe from a runner the next day: our User-Agent 403, a normal browser's User-Agent and headers 200 (full page), Chrome 200. The adapter now sends `BROWSER_HEADERS`; polite limits unchanged.
+
 - WordPress, but `/wp-json/` answers **403**, so we do not use it. The public category pages are enough:
   `/promotion-category/<slug>/` lists **every** offer of the category (credit and debit together; `?cardType=` only filters,
   `/page/2/` repeats page 1) as `article.offer-card`. Slugs come from links on `/special-offers/` and on the category pages

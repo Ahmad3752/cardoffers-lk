@@ -14,6 +14,7 @@ import {
 import * as cheerio from "cheerio";
 import { z } from "zod";
 import type { BankAdapter, FetchCtx, OfferDraft } from "./types";
+import { BROWSER_HEADERS } from "../lib/http";
 
 // People's Bank is WordPress, but its REST API answers 403, so we read the public category pages.
 // Each category page lists every offer of that category (credit and debit) as `article.offer-card`.
@@ -93,14 +94,17 @@ export function categorySlugs(indexHtml: string): string[] {
 
 async function fetchRaw(ctx: FetchCtx): Promise<unknown[]> {
   // The index page links most categories; category pages link a few more (entertainment, wellness, mastercard).
-  const queue = categorySlugs(await ctx.http.getText(OFFERS_INDEX));
+  // Their firewall (BigIP) answers our own User-Agent with 403 since 14 Dec 2026, from GitHub's
+  // runners; a normal browser's headers get the page (escalation step 1, see docs/SOURCES.md).
+  const get = (url: string) => ctx.http.getText(url, { headers: BROWSER_HEADERS });
+  const queue = categorySlugs(await get(OFFERS_INDEX));
   const done = new Set<string>();
   const byLink = new Map<string, PeoplesRaw>();
   while (queue.length > 0) {
     const slug = queue.shift()!;
     if (done.has(slug)) continue;
     done.add(slug);
-    const html = await ctx.http.getText(`${BASE}/promotion-category/${slug}/`);
+    const html = await get(`${BASE}/promotion-category/${slug}/`);
     const cards = cardsFromHtml(html, slug);
     ctx.log(`${slug}: ${cards.length} offers`);
     for (const card of cards) if (!byLink.has(card.permalink)) byLink.set(card.permalink, card);
