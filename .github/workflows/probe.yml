@@ -1,4 +1,4 @@
-name: Probe Seylan in Chrome (temporary)
+name: Probe People's Bank (temporary)
 on:
   push:
     branches: [probe-blocks]
