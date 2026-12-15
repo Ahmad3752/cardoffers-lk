@@ -3,15 +3,11 @@
 name: Daily scrape
 
 on:
-  schedule:
-    # 22:37 UTC = 04:07 Sri Lanka time (UTC+5:30). Off the hour, since GitHub delays :00 jobs.
-    - cron: "37 22 * * *"
-  # "Run workflow" button in the Actions tab.
+  # Started once a day by Vercel Cron (app/vercel.json → /api/cron/scrape, about 03:30 Sri Lanka time),
+  # which presses this button through the GitHub API. GitHub's own `schedule:` was dropped: on the
+  # free plan one run started 11.5 h late and the next never started (13–15 Dec 2026).
+  # Also the "Run workflow" button in the Actions tab, for a manual run.
   workflow_dispatch:
-  # Run once whenever this file changes, so a new setup is tested straight away.
-  push:
-    branches: [main]
-    paths: [".github/workflows/scrape.yml", ".github/scripts/**"]
 
 # Never two scrapes at once (they would race on the same rows).
 concurrency:
@@ -69,16 +65,3 @@ jobs:
             sed -n '/^bank  *|/,$p' scrape.log | grep -v '^npm ' | sed '/^$/d'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-
-  # GitHub turns off scheduled workflows in public repos after 60 days without activity.
-  # Re-enabling the workflow through the API resets that clock (no dummy commits). Done with the
-  # runner's own gh CLI: the third-party keepalive action's repository was blocked by GitHub (14 Dec 2026).
-  keepalive:
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Keep the daily schedule switched on
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scrape.yml/enable"

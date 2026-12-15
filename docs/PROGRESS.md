@@ -126,7 +126,7 @@ Everything runs on free plans and needs no laptop.
 |---|---|---|
 | Database | Turso, `aws-ap-south-1` (Mumbai) | `DATABASE_URL` + `DATABASE_AUTH_TOKEN` (local: `.ENV`, never committed) |
 | Site | Vercel project `cardoffers-lk`, https://cardoffers-lk-roan.vercel.app | Root directory `app`, install command `cd .. && npm ci` (the whole monorepo, so root dev tools like vitest are there for the type check), Node 22, functions in `bom1` (Mumbai, next to Turso) |
-| Daily scrape | GitHub Actions, `.github/workflows/scrape.yml` | 04:07 Sri Lanka time; ~12 min; 10 banks (3 more from the laptop, below); "Run workflow" button for a manual run; same two values as repo secrets; keepalive job stops GitHub disabling the schedule after 60 quiet days |
+| Daily scrape | GitHub Actions, `.github/workflows/scrape.yml`, started by Vercel Cron (`app/vercel.json` → `/api/cron/scrape`, 22:00 UTC ± 59 min) with a fine-grained token (`GITHUB_DISPATCH_TOKEN`, Actions read/write, this repo only, expires 15 Dec 2027) and `CRON_SECRET` in Vercel | (GitHub's own schedule dropped 15 Dec 2026: one run 11.5 h late, one never ran); ~12 min; 10 banks (3 more from the laptop, below); "Run workflow" button for a manual run; same two values as repo secrets; no GitHub schedule, so nothing for GitHub to disable after 60 quiet days |
 
 - Pages are `force-dynamic` and read Turso on each request, so a finished scrape is live at once. No redeploy.
 - A run fails (GitHub emails the owner) if any bank fails; the sanity gate keeps that bank's last good offers.
